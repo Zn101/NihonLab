@@ -91,6 +91,118 @@ const LINEAR_N5_PATH = [
     type: 'CHECKPOINT',
     audioVerified: true,
   },
+  {
+    id: 4,
+    code: 'Unit 4',
+    title: { vi: 'Di chuyển & Phương tiện', en: 'Travel & Transport' },
+    jp: 'でんしゃで いきます',
+    canDo: {
+      vi: 'Nói đi đâu (へ), bằng phương tiện gì (で), đi cùng ai (と) và kể chuyện quá khứ (～ました).',
+      en: 'Say where you go (へ), by what transport (で), with whom (と), and past tense (～ました).',
+    },
+    status: { vi: 'Sẵn sàng', en: 'Ready' },
+    locked: false,
+    type: 'UNIT',
+    audioVerified: true,
+  },
+  {
+    id: 5,
+    code: 'Unit 5',
+    title: { vi: 'Tính từ い / な & Sở thích', en: 'い / な Adjectives & Preferences' },
+    jp: 'あたらしい・べんりな',
+    canDo: {
+      vi: 'Miêu tả đồ vật, địa điểm bằng tính từ い/な, chia phủ định và nói thích/không thích (～が好きです).',
+      en: 'Describe things with い/な adjectives, negate them, and express likes with ～が好きです.',
+    },
+    status: { vi: 'Sẵn sàng', en: 'Ready' },
+    locked: false,
+    type: 'UNIT',
+    audioVerified: true,
+  },
+  {
+    id: 6,
+    code: 'Unit 6',
+    title: { vi: 'Tồn tại (います/あります) & Vị trí', en: 'Existence (います/あります) & Counters' },
+    jp: 'うえ・した・なか',
+    canDo: {
+      vi: 'Phân biệt います/あります, mô tả vị trí không gian và dùng lượng từ đếm N5 cơ bản.',
+      en: 'Distinguish います vs あります, describe locations, and use core N5 counters.',
+    },
+    status: { vi: 'Sẵn sàng', en: 'Ready' },
+    locked: false,
+    type: 'UNIT',
+    audioVerified: true,
+  },
+  {
+    id: 7,
+    code: 'Unit 7',
+    title: { vi: 'Thể て (Yêu cầu, Đang làm & Cho phép)', en: 'て-Form (Requests, Ongoing & Permission)' },
+    jp: '～てください・～ています',
+    canDo: {
+      vi: 'Chia động từ sang thể て để yêu cầu (～てください), nói đang làm (～ています) và xin phép (～てもいいですか).',
+      en: 'Conjugate to て-form for requests (～てください), progressive (～ています), and permission (～てもいいですか).',
+    },
+    status: { vi: 'Sẵn sàng', en: 'Ready' },
+    locked: false,
+    type: 'UNIT',
+    audioVerified: true,
+  },
+  {
+    id: 8,
+    code: 'Unit 8',
+    title: { vi: 'Thể ない & Thể Từ điển (Khả năng, Dự định)', en: 'ない-Form & Dictionary Form (Ability & Plans)' },
+    jp: '～ないでください・～ことができます',
+    canDo: {
+      vi: 'Chia thể ない (đừng làm, phải làm) và thể Từ điển (có thể làm ～ことができます, trước khi ～まえに).',
+      en: 'Use ない-form (don’t / must) and dictionary form (can do ～ことができます, before ～まえに).',
+    },
+    status: { vi: 'Sẵn sàng', en: 'Ready' },
+    locked: false,
+    type: 'UNIT',
+    audioVerified: true,
+  },
+  {
+    id: 9,
+    code: 'Unit 9',
+    title: { vi: 'Thể た (Trải nghiệm) & So sánh', en: 'た-Form (Experience) & Comparisons' },
+    jp: '～たことがあります・～より',
+    canDo: {
+      vi: 'Kể trải nghiệm (～たことがあります), liệt kê (～たり～たり) và so sánh hơn/nhất (より・いちばん).',
+      en: 'Share experiences (～たことがあります), list actions (～たり～たり), and compare with より / いちばん.',
+    },
+    status: { vi: 'Sẵn sàng', en: 'Ready' },
+    locked: false,
+    type: 'UNIT',
+    audioVerified: true,
+  },
+  {
+    id: 10,
+    code: 'Unit 10',
+    title: { vi: 'Thể Thông thường, Ý kiến & Điều kiện', en: 'Plain Form, Opinions & Conditionals' },
+    jp: '～とおもいます・～たら',
+    canDo: {
+      vi: 'Nêu ý kiến (～と思います), mệnh đề thời gian (～とき) và điều kiện (～たら) — hoàn tất lõi ngữ pháp N5.',
+      en: 'Express opinions (～と思います), time clauses (～とき), and conditionals (～たら) — completing core N5 grammar.',
+    },
+    status: { vi: 'Sẵn sàng', en: 'Ready' },
+    locked: false,
+    type: 'UNIT',
+    audioVerified: true,
+  },
+  {
+    id: 102,
+    code: 'Mock N5',
+    title: { vi: 'Đề Thi Thử N5 Thực Chiến (20 câu · 30 phút · có dạng ★)', en: 'Full N5-Style Practice Mock Exam (20 Qs · 30 min · with ★)' },
+    jp: 'N5形式 模擬試験（20問）',
+    canDo: {
+      vi: 'Tổng hợp toàn bộ Units 1–10: 5 Từ vựng/Kanji, 5 Ngữ pháp (gồm dạng sắp xếp ★), 5 Đọc hiểu, 5 Nghe hiểu.',
+      en: 'Covers Units 1–10: 5 Vocab/Kanji, 5 Grammar (including ★ star ordering), 5 Reading, 5 Listening.',
+    },
+    status: { vi: 'Mở khóa', en: 'Unlocked' },
+    locked: false,
+    type: 'MOCK',
+    audioVerified: true,
+  },
 ];
 
 const UNIT_1_DIALOGUE = [
@@ -111,7 +223,7 @@ const UNIT_1_DIALOGUE = [
 export const UnitsPage: React.FC = () => {
   const { i18n } = useTranslation();
   const locale: Locale = i18n.language === 'en' ? 'en' : 'vi';
-  const { kanaCheckPassed } = useLearningState();
+  const { kanaCheckPassed, completedUnits, checkpoint1Passed } = useLearningState();
 
   const [openUnit1Lesson, setOpenUnit1Lesson] = useState(false);
   const [showTranslation, setShowTranslation] = useState(true);
@@ -150,7 +262,7 @@ export const UnitsPage: React.FC = () => {
           </thead>
           <tbody className="divide-y divide-[#E5E2D9]">
             {LINEAR_N5_PATH.map((item) => (
-              <tr key={item.id} className={item.type === 'CHECKPOINT' ? 'bg-white' : ''}>
+              <tr key={item.id} className={item.type === 'CHECKPOINT' || item.type === 'MOCK' ? 'bg-white' : ''}>
                 <td className="py-4 pr-4 align-top font-semibold text-[#1C242B]">{item.code}</td>
                 <td className="py-4 pr-4 align-top space-y-1">
                   <div className="font-semibold text-[#1C242B]">
@@ -183,6 +295,16 @@ export const UnitsPage: React.FC = () => {
                       : locale === 'vi'
                       ? 'Bắt đầu tại đây'
                       : 'Start here'
+                    : item.id === 101
+                    ? checkpoint1Passed
+                      ? locale === 'vi'
+                        ? 'Đã đạt'
+                        : 'Passed'
+                      : item.status[locale]
+                    : item.type === 'UNIT' && completedUnits.includes(item.id)
+                    ? locale === 'vi'
+                      ? 'Hoàn thành ✓'
+                      : 'Completed ✓'
                     : item.status[locale]}
                 </td>
                 <td className="py-4 align-top text-right">
@@ -192,6 +314,8 @@ export const UnitsPage: React.FC = () => {
                         to={
                           item.id === 0 || item.id === 100
                             ? '/kana'
+                            : item.type === 'MOCK'
+                            ? '/checkpoint?mode=mock20'
                             : item.type === 'CHECKPOINT'
                             ? '/checkpoint'
                             : `/microlearning?unit=${item.id}`
@@ -206,6 +330,10 @@ export const UnitsPage: React.FC = () => {
                           ? locale === 'vi'
                             ? 'Làm Kana Check (>= 90%)'
                             : 'Take Kana Check (>= 90%)'
+                          : item.type === 'MOCK'
+                          ? locale === 'vi'
+                            ? 'Thi thử 20 câu →'
+                            : 'Take 20-Q Mock →'
                           : item.type === 'CHECKPOINT'
                           ? locale === 'vi'
                             ? 'Mở Checkpoint'

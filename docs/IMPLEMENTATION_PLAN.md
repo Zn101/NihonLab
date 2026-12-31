@@ -42,5 +42,12 @@
 
 ## Phase 4 — 5-Beginner Pilot Gate & Retention Upgrades (v1.5 Implemented)
 - [x] **Hanko Stamp Book (御朱印帳)** on Dashboard (`仮` Kana, `初` Unit 1, `食` Unit 2, `時` Unit 3, `合` Checkpoint 1, `続` Daily Habit) rewarding real mastery instead of XP grinding.
-- [x] **60-Second Active Recall Mini-Games (`/games`)**: Listen & Tap 60s Audio Sprint + Kanji ↔ Âm Hán Việt / Mnemonic Pair Match.
+- [x] **60-Second Active Recall Mini-Games (`/games`)**: Tokyo Café Rush, Listen & Tap 60s Audio Sprint, Kanji ↔ Âm Hán Việt Match, 9×9 Go (`囲碁`) + Tsumego puzzles, and 9×9 Shogi (`将棋`) + Tsume-shogi puzzles.
 - [ ] Run real-world pilot with 5 beginners on Units 0–3 + Checkpoint 1 and verify the 3 Success Metrics (`First-Lesson >= 75%`, `Week-1 Return >= 40%`, `7-Day Retention >= 70%`).
+
+---
+
+## Phase A — N5 Exam-Ready Curriculum & Mock Exam Upgrade (Completed)
+- [x] Authored complete bilingual (`vi` + Âm Hán Việt & `en` + Component Mnemonics) active-production decks for **Units 4–10** (`n5CurriculumUnits4To10.ts`), bringing the linear N5 path to **10 full units (50 active cards)** wired across `UnitsPage`, `MicrolearningPage`, and `DashboardPage`.
+- [x] Added **JLPT N5 Verb Conjugation Drill** (`VerbConjugationDrill.tsx`) inside `/games`, drilling Group I / II / III verbs across `て`, `ない`, Dictionary, and `た` forms (4-choice + Typed Kana modes, Japanese audio, conjugation cheat sheet, and automatic Mistake Notebook logging).
+- [x] Added **Full 20-Question N5-Style Practice Mock Exam (30 min)** (`n5MockExam20.ts`) on `/checkpoint` covering all 4 JLPT sections (5 Vocab/Kanji, 5 Grammar including 3 authentic JLPT `★` 4-slot sentence-ordering questions, 5 Reading passages, 5 Listening clips) with `>= 80%` overall + `>= 60%` sectional floor grading and pre-written explanations for every option.

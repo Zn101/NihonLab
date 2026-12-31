@@ -128,7 +128,13 @@ export const DashboardPage: React.FC = () => {
   const [showVocabTable, setShowVocabTable] = useState<boolean>(false);
   const [hoursPerDay, setHoursPerDay] = useState<number>(1.0);
 
-  // Dynamic "Next Best Action" so beginners never wonder what to click first
+  // Dynamic "Next Best Action" across all 10 N5 units
+  const nextIncompleteUnit = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].find(
+    (u) => !completedUnits.includes(u)
+  );
+  const completedCount = completedUnits.filter((u) => u >= 1 && u <= 10).length;
+  const completionPct = Math.round((completedCount / 10) * 100);
+
   const nextStep = !kanaCheckPassed
     ? {
         title: {
@@ -138,32 +144,14 @@ export const DashboardPage: React.FC = () => {
         cta: { vi: 'Bắt đầu Unit 0 →', en: 'Start Unit 0 →' },
         to: '/kana',
       }
-    : !completedUnits.includes(1)
+    : nextIncompleteUnit && nextIncompleteUnit <= 3
     ? {
         title: {
-          vi: 'Bước tiếp theo: Unit 1 — Phiên 5 thẻ Giới thiệu bản thân (~5 phút)',
-          en: 'Your next step: Unit 1 — 5-Card Introductions Session (~5 min)',
+          vi: `Bước tiếp theo: Unit ${nextIncompleteUnit} — Phiên 5 thẻ (~5 phút)`,
+          en: `Your next step: Unit ${nextIncompleteUnit} — 5-Card Session (~5 min)`,
         },
-        cta: { vi: 'Học Unit 1 (5 phút) →', en: 'Start Unit 1 (5 min) →' },
-        to: '/microlearning?unit=1',
-      }
-    : !completedUnits.includes(2)
-    ? {
-        title: {
-          vi: 'Bước tiếp theo: Unit 2 — Gọi đồ uống & món ăn tại quán (Kana thuần)',
-          en: 'Your next step: Unit 2 — Ordering at a Café (Pure Kana)',
-        },
-        cta: { vi: 'Học Unit 2 (5 phút) →', en: 'Start Unit 2 (5 min) →' },
-        to: '/microlearning?unit=2',
-      }
-    : !completedUnits.includes(3)
-    ? {
-        title: {
-          vi: 'Bước tiếp theo: Unit 3 — Lịch trình hàng ngày & Giờ giấc',
-          en: 'Your next step: Unit 3 — Daily Routine & Telling Time',
-        },
-        cta: { vi: 'Học Unit 3 (5 phút) →', en: 'Start Unit 3 (5 min) →' },
-        to: '/microlearning?unit=3',
+        cta: { vi: `Học Unit ${nextIncompleteUnit} (5 phút) →`, en: `Start Unit ${nextIncompleteUnit} (5 min) →` },
+        to: `/microlearning?unit=${nextIncompleteUnit}`,
       }
     : !checkpoint1Passed
     ? {
@@ -174,13 +162,22 @@ export const DashboardPage: React.FC = () => {
         cta: { vi: 'Mở Checkpoint 1 →', en: 'Open Checkpoint 1 →' },
         to: '/checkpoint',
       }
+    : nextIncompleteUnit
+    ? {
+        title: {
+          vi: `Bước tiếp theo: Unit ${nextIncompleteUnit} — Hoàn tất lõi ngữ pháp N5 (Units 4–10)`,
+          en: `Your next step: Unit ${nextIncompleteUnit} — Complete Core N5 Grammar (Units 4–10)`,
+        },
+        cta: { vi: `Học Unit ${nextIncompleteUnit} (5 phút) →`, en: `Start Unit ${nextIncompleteUnit} (5 min) →` },
+        to: `/microlearning?unit=${nextIncompleteUnit}`,
+      }
     : {
         title: {
-          vi: 'Bạn đã hoàn thành chặng 1! Luyện phản xạ 60 giây hoặc ôn tập sổ lỗi sai.',
-          en: 'Block 1 complete! Keep your streak sharp with a 60-second drill or review.',
+          vi: 'Bạn đã học xong cả 10 bài N5! Hãy làm Đề Thi Thử N5 Thực Chiến (20 câu · 30 phút).',
+          en: 'You completed all 10 N5 units! Take the Full 20-Question N5-Style Mock Exam.',
         },
-        cta: { vi: 'Luyện phản xạ 60s →', en: 'Play 60s Drill →' },
-        to: '/games',
+        cta: { vi: 'Thi thử N5 (20 câu) →', en: 'Take 20-Q N5 Mock →' },
+        to: '/checkpoint?mode=mock20',
       };
 
   const selectedToken =
@@ -385,14 +382,16 @@ export const DashboardPage: React.FC = () => {
                 <dt className="text-[#5A6570]">
                   {locale === 'vi' ? 'Bài đang học' : 'Active unit'}
                 </dt>
-                <dd className="font-semibold text-right">Unit 1 · 自己紹介</dd>
+                <dd className="font-semibold text-right">
+                  {nextIncompleteUnit ? `Unit ${nextIncompleteUnit}` : 'Mock N5 (20Q)'}
+                </dd>
               </div>
               <div className="py-2.5 flex items-baseline justify-between gap-4">
                 <dt className="text-[#5A6570]">
                   {locale === 'vi' ? 'Tiến độ khóa N5' : 'N5 completion'}
                 </dt>
                 <dd className="font-semibold">
-                  10% (1 / 10 {locale === 'vi' ? 'bài' : 'units'})
+                  {completionPct}% ({completedCount} / 10 {locale === 'vi' ? 'bài' : 'units'})
                 </dd>
               </div>
               <div className="py-2.5 flex items-baseline justify-between gap-4">

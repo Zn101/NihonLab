@@ -7,8 +7,9 @@ import { useLearningState } from '../context/LearningStateContext';
 import { TokyoCafeRush } from '../components/TokyoCafeRush';
 import { MiniGoGame } from '../components/MiniGoGame';
 import { MiniShogiGame } from '../components/MiniShogiGame';
+import { VerbConjugationDrill } from '../components/VerbConjugationDrill';
 
-type GameTab = 'cafe' | 'listen' | 'match' | 'go' | 'shogi';
+type GameTab = 'verbs' | 'cafe' | 'listen' | 'match' | 'go' | 'shogi';
 
 interface AudioSprintWord {
   jp: string;
@@ -50,7 +51,7 @@ export const MiniGamesPage: React.FC = () => {
   const locale: Locale = i18n.language === 'en' ? 'en' : 'vi';
   const { completeStudyActivity } = useLearningState();
 
-  const [tab, setTab] = useState<GameTab>('cafe');
+  const [tab, setTab] = useState<GameTab>('verbs');
 
   // --- Game 1: 60s Listen & Tap ---
   const [sprintRunning, setSprintRunning] = useState(false);
@@ -214,6 +215,17 @@ export const MiniGamesPage: React.FC = () => {
       <div className="flex flex-wrap items-center gap-6 border-b border-[#D8D4C9] text-sm">
         <button
           type="button"
+          onClick={() => setTab('verbs')}
+          className={`pb-3 -mb-[1px] border-b-2 cursor-pointer ${
+            tab === 'verbs'
+              ? 'border-[#1E3A5F] text-[#1C242B] font-bold'
+              : 'border-transparent text-[#5A6570] hover:text-[#1C242B]'
+          }`}
+        >
+          {locale === 'vi' ? 'Chia động từ N5 (て/ない/た)' : 'N5 Verb Drill (て/ない/た)'}
+        </button>
+        <button
+          type="button"
           onClick={() => setTab('cafe')}
           className={`pb-3 -mb-[1px] border-b-2 cursor-pointer ${
             tab === 'cafe'
@@ -271,7 +283,8 @@ export const MiniGamesPage: React.FC = () => {
         </button>
       </div>
 
-      {/* GAME 0: Tokyo Café Rush */}
+      {/* GAME 0: Verb Drill & Tokyo Café Rush */}
+      {tab === 'verbs' && <VerbConjugationDrill />}
       {tab === 'cafe' && <TokyoCafeRush />}
       {tab === 'go' && <MiniGoGame />}
       {tab === 'shogi' && <MiniShogiGame />}

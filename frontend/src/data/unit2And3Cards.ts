@@ -1,5 +1,6 @@
 import { LearningCard, LocalizedText } from '../types/domain';
 import { DEMO_UNIT_1_CARDS } from './demoUnit1Cards';
+import { UNITS_4_TO_10_DECKS } from './n5CurriculumUnits4To10';
 
 export const UNIT_2_CARDS: LearningCard[] = [
   {
@@ -499,4 +500,5 @@ export const UNIT_DECKS: Record<
     allowRomajiBridge: false,
     cards: UNIT_3_CARDS,
   },
+  ...UNITS_4_TO_10_DECKS,
 };

@@ -298,15 +298,15 @@ export const MicrolearningPage: React.FC = () => {
     <div className="max-w-2xl mx-auto space-y-4">
       <div className="space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-3 text-xs">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
             <Link
               to="/units"
-              className="text-[#5A6570] hover:text-[#1C242B] underline underline-offset-4"
+              className="text-[#5A6570] hover:text-[#1C242B] underline underline-offset-4 mr-1"
             >
               ← {locale === 'vi' ? 'Lộ trình N5' : 'N5 Path'}
             </Link>
-            <span className="text-[#CFCAC0]">|</span>
-            {[1, 2, 3].map((u) => (
+            <span className="text-[#CFCAC0] mr-1">|</span>
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((u) => (
               <button
                 key={u}
                 type="button"
@@ -317,7 +317,7 @@ export const MicrolearningPage: React.FC = () => {
                     : 'bg-white text-[#5A6570] border-[#D8D4C9] hover:text-[#1C242B]'
                 }`}
               >
-                Unit {u}
+                U{u}
               </button>
             ))}
           </div>
