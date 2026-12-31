@@ -1,0 +1,54 @@
+{
+  "appName": "NihonLab",
+  "nav": {
+    "dashboard": "Dashboard",
+    "units": "N5 Path",
+    "microlearning": "5-Min Lesson",
+    "checkpoint": "N5-Style Practice",
+    "mistakes": "Mistakes",
+    "admin": "Admin & Pilot"
+  },
+  "streak": {
+    "days": "days",
+    "shields": "shields"
+  },
+  "dashboard": {
+    "title": "Ready for today's 5-minute Japanese session?",
+    "subtitle": "Learn usable daily Japanese with concrete Can-Do goals and honest N5-Style Practice checkpoints.",
+    "quickSessionCta": "Start 5-Card Session (5 min)",
+    "courseProgress": "JLPT N5 Progress",
+    "dueReviews": "Cards Due Today",
+    "dueCapNote": "Daily cap: 25/day • 1–60d ladder",
+    "dueMistakes": "Mistakes to Review (SRS)",
+    "delayedRetention": ">= 7-Day Delayed Recall",
+    "studyPlanTitle": "Personal Study Plan",
+    "hoursPerDay": "Hours per day",
+    "estimatedFinish": "Estimated N5 Finish Date"
+  },
+  "micro": {
+    "title": "5-Card Active Microlearning Session",
+    "canDoLabel": "Unit 1 Can-Do Goal",
+    "canDoText": "I can introduce my name, nationality, and school/company and reply politely.",
+    "audioVerified": "Audio QA Verified (Reading & Pitch Accent)",
+    "backlogSafe": "Daily Review Cap: 5/25 • New cards active",
+    "hookLabel": "Step 1 • Hook",
+    "learnLabel": "Step 2 • Learn (1 Core Idea)",
+    "tryLabel": "Step 3 • Try (Active Production)",
+    "checkAnswer": "Check Answer",
+    "clearTiles": "Reset Tiles",
+    "save": "Save",
+    "saved": "Saved",
+    "tooHard": "Too hard (review in 1d)",
+    "next": "Next →",
+    "finish": "Finish Session",
+    "summaryTitle": "5-Minute Session Complete!",
+    "summaryDesc": "Your timezone-safe Daily Streak and 1 → 3 → 7 → 14 → 30 → 60d review schedule have been updated.",
+    "restart": "Replay Demo Session"
+  },
+  "admin": {
+    "title": "Admin Portal, Unified AI Review & Pilot Metrics (SRS v1.3)",
+    "subtitle": "AI generates MCQs together with pre-written explanations for all 4 options A/B/C/D for unified human approval.",
+    "generateBtn": "Generate MCQ + 4 Option Explanations (JSON)",
+    "reviewQueue": "Unified Review Queue (PENDING_REVIEW)"
+  }
+}

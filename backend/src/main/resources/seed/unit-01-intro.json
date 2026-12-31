@@ -1,0 +1,155 @@
+{
+  "unitNumber": 1,
+  "jlptLevel": "N5",
+  "title": {
+    "vi": "Unit 1: Giới thiệu bản thân & Quốc tịch",
+    "en": "Unit 1: Introductions & Identity"
+  },
+  "cards": [
+    {
+      "cardOrder": 1,
+      "topicTag": "particle_wa",
+      "japaneseFocus": "N1 は N2 です",
+      "hanVietOrMnemonic": {
+        "vi": "Quy tắc chính tả: Trợ từ chủ đề đọc là 'wa' nhưng luôn viết là は",
+        "en": "Spelling rule: Topic particle is pronounced 'wa' but always written は"
+      },
+      "hook": {
+        "vi": "Tại sao viết 「わたしわ リンです」 lại sai dù phát âm là 'wa'?",
+        "en": "Why is 「わたしわ リンです」 wrong even though it sounds like 'wa'?"
+      },
+      "learn": {
+        "vi": "Trong tiếng Nhật, trợ từ đánh dấu chủ đề (là...) luôn viết bằng chữ は (ha) nhưng phát âm là 'wa'. Cấu trúc: [Danh từ 1] は [Danh từ 2] です。",
+        "en": "In Japanese, the topic marker is always written with hiragana は (ha) while pronounced 'wa'. Pattern: [Noun 1] は [Noun 2] です."
+      },
+      "quickQuiz": {
+        "question": {
+          "vi": "Chọn trợ từ đúng: 私（ ＿＿ ）ベトナム人です。",
+          "en": "Pick the correct particle: 私（ ＿＿ ）ベトナム人です。"
+        },
+        "options": ["わ", "は", "の"],
+        "correctIndex": 1,
+        "feedback": {
+          "vi": "Chính xác! Trợ từ chủ đề luôn viết bằng は.",
+          "en": "Correct! The topic particle is always spelled は."
+        }
+      }
+    },
+    {
+      "cardOrder": 2,
+      "topicTag": "kanji_gakusei",
+      "japaneseFocus": "学生（がくせい）",
+      "hanVietOrMnemonic": {
+        "vi": "Hán Việt: HỌC SINH (学 = Học, 生 = Sinh)",
+        "en": "Mnemonic: Study (学) + Life/Growth (生) = Student"
+      },
+      "hook": {
+        "vi": "Làm sao nhớ ngay chữ 学生 chỉ trong 5 giây nhờ âm Hán Việt?",
+        "en": "How can you remember 学生 (student) in 5 seconds?"
+      },
+      "learn": {
+        "vi": "学 (HỌC) + 生 (SINH) = 学生 (がくせい) — sinh viên / học sinh. Ví dụ: 私は さくら大学の 学生です。",
+        "en": "学 (study) + 生 (life) = 学生 (gakusei) — student. Example: 私は さくら大学の 学生です。"
+      },
+      "quickQuiz": {
+        "question": {
+          "vi": "Cách đọc Hiragana đúng của 「学生」 là gì?",
+          "en": "What is the correct Hiragana reading of 「学生」?"
+        },
+        "options": ["せんせい", "がくせい", "きょうし"],
+        "correctIndex": 1,
+        "feedback": {
+          "vi": "Đúng rồi! 学生 đọc là がくせい (Học sinh / Sinh viên).",
+          "en": "Right! 学生 is read がくせい (student)."
+        }
+      }
+    },
+    {
+      "cardOrder": 3,
+      "topicTag": "particle_mo",
+      "japaneseFocus": "N1 も N2 です",
+      "hanVietOrMnemonic": {
+        "vi": "Quy tắc: も (cũng) thay thế hoàn toàn は — không bao giờ viết はも",
+        "en": "Rule: も (also) completely replaces は — never write はも"
+      },
+      "hook": {
+        "vi": "Muốn nói 'Minh cũng là sinh viên', dùng 「ミンさんはも」 có đúng không?",
+        "en": "To say 'Minh is also a student', is 「ミンさんはも」 valid?"
+      },
+      "learn": {
+        "vi": "Khi chủ thể thứ hai có cùng tính chất với chủ thể trước, ta thay は bằng も: リンさんは 学生です。ミンさんも 学生です。",
+        "en": "When a second topic shares the same description, replace は completely with も: リンさんは 学生です。ミンさんも 学生です。"
+      },
+      "quickQuiz": {
+        "question": {
+          "vi": "Điền vào chỗ trống: ミンさん（ ＿＿ ）学生です。",
+          "en": "Fill in the blank: ミンさん（ ＿＿ ）学生です。"
+        },
+        "options": ["はも", "も", "の"],
+        "correctIndex": 1,
+        "feedback": {
+          "vi": "Chuẩn! も thay thế hoàn toàn は.",
+          "en": "Spot on! も completely replaces は."
+        }
+      }
+    },
+    {
+      "cardOrder": 4,
+      "topicTag": "particle_no",
+      "japaneseFocus": "N1 の N2",
+      "hanVietOrMnemonic": {
+        "vi": "Thứ tự ngược tiếng Việt: Tổ chức (N1) đứng TRƯỚC, vai trò (N2) đứng SAU",
+        "en": "Order: Organization (N1) comes FIRST, role/person (N2) comes SECOND"
+      },
+      "hook": {
+        "vi": "'Sinh viên Đại học Sakura' dịch sang tiếng Nhật là 「学生の 大学」 hay 「大学の 学生」?",
+        "en": "Is 'a student of Sakura University' 「学生の 大学」 or 「大学の 学生」?"
+      },
+      "learn": {
+        "vi": "Trong cụm N1 の N2, danh từ chính luôn đứng sau (N2). Do đó 'sinh viên Đại học Sakura' phải là さくら大学の 学生.",
+        "en": "In N1 の N2, the main noun always comes second (N2). So 'student of Sakura University' is さくら大学の 学生."
+      },
+      "quickQuiz": {
+        "question": {
+          "vi": "Chọn cụm từ tự nhiên cho 'Nhân viên công ty IMC':",
+          "en": "Pick the natural phrase for 'an employee of IMC':"
+        },
+        "options": ["しゃいんの IMC", "IMCの しゃいん", "IMCは しゃいん"],
+        "correctIndex": 1,
+        "feedback": {
+          "vi": "Chính xác! Tên tổ chức IMC đứng trước の, danh từ chính しゃいん đứng sau.",
+          "en": "Correct! The organization IMC comes before の, and しゃいん comes after."
+        }
+      }
+    },
+    {
+      "cardOrder": 5,
+      "topicTag": "politeness_san",
+      "japaneseFocus": "～さん (Không dùng cho bản thân)",
+      "hanVietOrMnemonic": {
+        "vi": "Văn hóa Nhật: Không bao giờ gắn ～さん sau tên của chính mình",
+        "en": "Cultural rule: Never attach ～さん to your own name"
+      },
+      "hook": {
+        "vi": "Câu nào sau đây khiến người Nhật bật cười khi bạn tự giới thiệu?",
+        "en": "Which self-introduction sentence contains a cultural mistake?"
+      },
+      "learn": {
+        "vi": "～さん là hậu tố lịch sự dành cho người khác. Khi tự giới thiệu, chỉ nói 「私は リンです」, tuyệt đối không nói 「私は リンさんです」.",
+        "en": "～さん is a polite title for others. When introducing yourself, say 「私は リンです」, never 「私は リンさんです」."
+      },
+      "quickQuiz": {
+        "question": {
+          "vi": "Câu tự giới thiệu nào ĐÚNG chuẩn lịch sự?",
+          "en": "Which self-introduction is polite and correct?"
+        },
+        "options": ["私は ナムさんです。", "私は ナムです。", "あなたも ナムです。"],
+        "correctIndex": 1,
+        "feedback": {
+          "vi": "Tuyệt vời! Không gắn ～さん vào tên mình.",
+          "en": "Great! Never add ～さん to your own name."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://exam-assistant.example.edu.vn/schemas/generated-question.schema.json",
+  "title": "GeneratedJLPTQuestionWithDistractorExplanations",
+  "description": "Strict schema cho câu hỏi N5-style kèm giải thích riêng cho từng phương án để Admin duyệt một lần (SRS v1.3)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "question_text",
+    "options",
+    "correct_answer",
+    "explanation",
+    "option_explanations",
+    "n5_compliance_check",
+    "source_unit",
+    "jlpt_section_type"
+  ],
+  "properties": {
+    "question_text": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 600
+    },
+    "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["A", "B", "C", "D"],
+      "properties": {
+        "A": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "B": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "C": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "D": { "type": "string", "minLength": 1, "maxLength": 200 }
+      }
+    },
+    "correct_answer": {
+      "type": "string",
+      "enum": ["A", "B", "C", "D"]
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 15,
+      "maxLength": 1000
+    },
+    "option_explanations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["A", "B", "C", "D"],
+      "properties": {
+        "A": { "type": "string", "minLength": 10, "maxLength": 500 },
+        "B": { "type": "string", "minLength": 10, "maxLength": 500 },
+        "C": { "type": "string", "minLength": 10, "maxLength": 500 },
+        "D": { "type": "string", "minLength": 10, "maxLength": 500 }
+      }
+    },
+    "n5_compliance_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["single_unambiguous_answer", "uses_only_n5_vocab"],
+      "properties": {
+        "single_unambiguous_answer": { "type": "boolean", "const": true },
+        "uses_only_n5_vocab": { "type": "boolean", "const": true }
+      }
+    },
+    "source_unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit_id", "unit_number"],
+      "properties": {
+        "unit_id": { "type": "integer", "minimum": 1 },
+        "unit_number": { "type": "integer", "minimum": 1, "maximum": 20 }
+      }
+    },
+    "jlpt_section_type": {
+      "type": "string",
+      "enum": ["VOCAB_KANJI", "GRAMMAR", "READING", "LISTENING"]
+    }
+  }
+}

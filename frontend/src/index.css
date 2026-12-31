@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+/*
+ * Deliberate 5-color palette tied to Japanese print & study notebooks:
+ * - Washi Paper:    #F7F6F2 (canvas)
+ * - Sumi Ink:       #1C242B (primary text & strong rules)
+ * - Aizome Indigo:  #1E3A5F (primary actions & active states)
+ * - Hanko Shu Red:  #C83E2B (seal accent, mistakes, blocked gates)
+ * - Matcha Moss:    #3D6B52 (verified audio, passed states, correct recall)
+ *
+ * Trilingual typography (English + full Vietnamese diacritics + Japanese):
+ * - Sans: 'Be Vietnam Pro' (EN/VI) + 'Noto Sans JP' (JP)
+ * - Serif: 'Noto Serif' (EN/VI) + 'Noto Serif JP' (JP) — matched Noto superfamily
+ */
+@layer base {
+  body {
+    background-color: #F7F6F2;
+    color: #1C242B;
+    font-family: 'Be Vietnam Pro', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+  }
+
+  .font-serif-jp {
+    font-family: 'Noto Serif', 'Noto Serif JP', serif;
+  }
+
+  .font-jp {
+    font-family: 'Be Vietnam Pro', 'Noto Sans JP', sans-serif;
+  }
+
+  ruby rt {
+    font-size: 0.52em;
+    color: #5A6570;
+    font-family: 'Noto Sans JP', 'Be Vietnam Pro', sans-serif;
+    font-weight: 400;
+  }
+}

@@ -1,0 +1,46 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: nihonlab-backend
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3307/nihongogo?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC}
+    username: ${DB_USERNAME:nihongogo}
+    password: ${DB_PASSWORD:nihongogo_dev_password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  jwt:
+    # Override in production with a strong 256-bit secret via env var JWT_SECRET
+    secret: ${JWT_SECRET:dev-only-nihongogo-jwt-secret-key-change-this-in-production-256bit}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  llm:
+    # Supported values: mock (zero-cost placebo) | ollama (free local model)
+    provider: ${LLM_PROVIDER:mock}
+    ollama-base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+    api-key: ${LLM_API_KEY:}
+    model: ${LLM_MODEL:qwen2.5:7b}
+    timeout-seconds: 20
+    max-question-gen-retries: 2
+    max-explain-retries: 1
+    temperature: 0.3
+  captcha:
+    # Supported values: mock | turnstile (Cloudflare Turnstile on Register/Login)
+    provider: ${CAPTCHA_PROVIDER:mock}
+    turnstile-secret-key: ${TURNSTILE_SECRET_KEY:}
+  rate-limit:
+    requests-per-minute: ${RATE_LIMIT_API_RPM:60}
+    auth-requests-per-minute: ${RATE_LIMIT_AUTH_RPM:10}

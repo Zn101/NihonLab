@@ -1,0 +1,54 @@
+{
+  "appName": "NihonLab",
+  "nav": {
+    "dashboard": "Tổng quan",
+    "units": "Lộ trình N5",
+    "microlearning": "Học 5 phút",
+    "checkpoint": "N5-Style Practice",
+    "mistakes": "Sổ lỗi sai",
+    "admin": "Quản trị & Pilot"
+  },
+  "streak": {
+    "days": "ngày",
+    "shields": "khiên"
+  },
+  "dashboard": {
+    "title": "Xin chào! Sẵn sàng cho phiên học 5 phút hôm nay?",
+    "subtitle": "Học tiếng Nhật giao tiếp dùng được ngay (Can-Do Goals), lấy bài luyện N5-Style Practice làm cột mốc kiểm tra.",
+    "quickSessionCta": "Bắt đầu phiên 5 thẻ (5 phút)",
+    "courseProgress": "Tiến độ khóa JLPT N5",
+    "dueReviews": "Thẻ đến hạn ôn hôm nay",
+    "dueCapNote": "Trần tối đa 25 thẻ/ngày • Thang 1–60 ngày",
+    "dueMistakes": "Câu sai cần ôn (SRS)",
+    "delayedRetention": "Ghi nhớ sau >= 7 ngày",
+    "studyPlanTitle": "Kế hoạch học tập (Study Plan)",
+    "hoursPerDay": "Số giờ học mỗi ngày",
+    "estimatedFinish": "Ngày dự kiến hoàn thành N5"
+  },
+  "micro": {
+    "title": "Phiên Microlearning 5 Thẻ (Tạo sinh Chủ động)",
+    "canDoLabel": "Mục tiêu Can-Do Unit 1",
+    "canDoText": "Tôi có thể tự giới thiệu tên, quốc tịch, trường học/công ty và đáp lại lời chào lịch sự.",
+    "audioVerified": "Audio đã duyệt đọc & Pitch Accent",
+    "backlogSafe": "Trần ôn: 5/25 thẻ hôm nay • Thẻ mới đang mở",
+    "hookLabel": "Bước 1 • Hook (Tình huống)",
+    "learnLabel": "Bước 2 • Learn (1 Ý cốt lõi)",
+    "tryLabel": "Bước 3 • Try (Thực hành chủ động)",
+    "checkAnswer": "Kiểm tra đáp án",
+    "clearTiles": "Xếp lại",
+    "save": "Lưu thẻ",
+    "saved": "Đã lưu",
+    "tooHard": "Quá khó (ôn sau 1 ngày)",
+    "next": "Thẻ tiếp theo →",
+    "finish": "Xem tổng kết phiên",
+    "summaryTitle": "Hoàn thành phiên học 5 phút!",
+    "summaryDesc": "Chuỗi ngày học đã cập nhật theo múi giờ địa phương và lịch ôn 1 → 3 → 7 → 14 → 30 → 60 ngày đã được lưu.",
+    "restart": "Học lại phiên mẫu"
+  },
+  "admin": {
+    "title": "Cổng Quản trị, Duyệt AI & Chỉ số Pilot (SRS v1.3)",
+    "subtitle": "Mọi câu hỏi AI sinh ra kèm sẵn giải thích cho cả 4 phương án A/B/C/D, qua JSON Schema và chờ Admin duyệt đồng bộ.",
+    "generateBtn": "Sinh câu hỏi MCQ + 4 giải thích (JSON)",
+    "reviewQueue": "Hàng đợi duyệt đồng bộ (PENDING_REVIEW)"
+  }
+}
