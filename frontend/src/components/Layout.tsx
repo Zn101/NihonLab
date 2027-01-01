@@ -28,7 +28,10 @@ export const Layout: React.FC = () => {
       to: '/units',
       label: currentLang === 'vi' ? 'Lộ trình N5' : 'N5 Path',
       match: (p: string) =>
-        p.startsWith('/units') || p.startsWith('/kana') || p.startsWith('/microlearning'),
+        p.startsWith('/units') ||
+        p.startsWith('/kana') ||
+        p.startsWith('/microlearning') ||
+        p.startsWith('/reference'),
     },
     {
       to: '/mistakes',
@@ -269,6 +272,9 @@ export const Layout: React.FC = () => {
           <div className="flex items-center gap-4">
             <NavLink to="/kana" className="hover:text-[#1C242B] underline underline-offset-4">
               {currentLang === 'vi' ? 'Bảng chữ Kana' : 'Kana Chart'}
+            </NavLink>
+            <NavLink to="/reference" className="hover:text-[#1C242B] underline underline-offset-4">
+              {currentLang === 'vi' ? '100 Kanji & Ngữ pháp' : '100 Kanji & Grammar'}
             </NavLink>
             <NavLink to="/games" className="hover:text-[#1C242B] underline underline-offset-4">
               {currentLang === 'vi' ? 'Luyện 60 giây' : '60s Drills'}

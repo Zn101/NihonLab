@@ -368,6 +368,12 @@ export const DashboardPage: React.FC = () => {
             >
               {locale === 'vi' ? 'Xem lộ trình N5' : 'Browse N5 syllabus'}
             </Link>
+            <Link
+              to="/reference"
+              className="text-sm font-medium text-[#5A6570] underline underline-offset-4 hover:text-[#1C242B]"
+            >
+              {locale === 'vi' ? '100 Kanji & Tập viết' : '100 Kanji & Writing Pad'}
+            </Link>
           </div>
         </div>
 

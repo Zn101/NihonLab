@@ -231,16 +231,24 @@ export const UnitsPage: React.FC = () => {
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#D8D4C9] pb-5">
-        <h1 className="font-serif-jp text-3xl font-bold text-[#1C242B]">
-          {locale === 'vi' ? 'Lộ trình tuyến tính JLPT N5 — ' : 'JLPT N5 Linear Syllabus — '}
-          <FuriganaText kanji="日本語" reading="にほんご" />
-        </h1>
-        <p className="mt-2 text-sm text-[#5A6570] max-w-2xl">
-          {locale === 'vi'
-            ? 'Mỗi bài gắn với 1 mục tiêu giao tiếp Can-Do cụ thể, audio đã kiểm duyệt trọng âm cao độ (Pitch Accent) và cổng N5-Style Practice mỗi 3 bài.'
-            : 'Linear path with concrete Can-Do goals, human pitch-accent audio QA, and N5-Style Practice checkpoints every 3 units.'}
-        </p>
+      <div className="border-b border-[#D8D4C9] pb-5 flex flex-wrap items-baseline justify-between gap-4">
+        <div>
+          <h1 className="font-serif-jp text-3xl font-bold text-[#1C242B]">
+            {locale === 'vi' ? 'Lộ trình tuyến tính JLPT N5 — ' : 'JLPT N5 Linear Syllabus — '}
+            <FuriganaText kanji="日本語" reading="にほんご" />
+          </h1>
+          <p className="mt-2 text-sm text-[#5A6570] max-w-2xl">
+            {locale === 'vi'
+              ? 'Mỗi bài gắn với 1 mục tiêu giao tiếp Can-Do cụ thể, audio đã kiểm duyệt trọng âm cao độ (Pitch Accent) và cổng N5-Style Practice mỗi 3 bài.'
+              : 'Linear path with concrete Can-Do goals, human pitch-accent audio QA, and N5-Style Practice checkpoints every 3 units.'}
+          </p>
+        </div>
+        <Link
+          to="/reference"
+          className="px-4 py-2 border border-[#1E3A5F] bg-white text-xs font-semibold text-[#1E3A5F] hover:bg-[#1E3A5F] hover:text-white shrink-0"
+        >
+          {locale === 'vi' ? 'Tra cứu 100 Kanji & Ngữ pháp N5 →' : '100 N5 Kanji & Grammar Lab →'}
+        </Link>
       </div>
 
       <div className="overflow-x-auto">
