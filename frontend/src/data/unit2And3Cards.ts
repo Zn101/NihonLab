@@ -1,6 +1,7 @@
 import { LearningCard, LocalizedText } from '../types/domain';
 import { DEMO_UNIT_1_CARDS } from './demoUnit1Cards';
 import { UNITS_4_TO_10_DECKS } from './n5CurriculumUnits4To10';
+import { N4_BRIDGE_UNITS_11_TO_13 } from './n4BridgeUnits11To13';
 
 export const UNIT_2_CARDS: LearningCard[] = [
   {
@@ -501,4 +502,5 @@ export const UNIT_DECKS: Record<
     cards: UNIT_3_CARDS,
   },
   ...UNITS_4_TO_10_DECKS,
+  ...N4_BRIDGE_UNITS_11_TO_13,
 };

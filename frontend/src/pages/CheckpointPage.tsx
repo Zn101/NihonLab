@@ -6,8 +6,9 @@ import { speakJapanese } from '../utils/japaneseAudio';
 import { useLearningState } from '../context/LearningStateContext';
 import { apiFetch } from '../api/client';
 import { N5_MOCK_EXAM_20 } from '../data/n5MockExam20';
+import { N5_MOCK_EXAM_SET_B } from '../data/n5MockExamSetB';
 
-type ExamMode = 'checkpoint1' | 'mock20';
+type ExamMode = 'checkpoint1' | 'mock20' | 'mock20b';
 
 interface CheckpointQuestion {
   id: number;
@@ -100,8 +101,9 @@ export const CheckpointPage: React.FC = () => {
   const { completeStudyActivity, markCheckpoint1Passed, recordMistake, authUser } =
     useLearningState();
 
+  const rawMode = searchParams.get('mode');
   const initialMode: ExamMode =
-    searchParams.get('mode') === 'mock20' ? 'mock20' : 'checkpoint1';
+    rawMode === 'mock20b' ? 'mock20b' : rawMode === 'mock20' ? 'mock20' : 'checkpoint1';
   const [examMode, setExamMode] = useState<ExamMode>(initialMode);
   const [questionSetId, setQuestionSetId] = useState<number>(1);
   const [questions, setQuestions] = useState<CheckpointQuestion[]>(FALLBACK_QUESTIONS);
@@ -109,7 +111,9 @@ export const CheckpointPage: React.FC = () => {
   const [history, setHistory] = useState<AttemptHistoryRow[]>([]);
 
   const [started, setStarted] = useState(false);
-  const [secondsLeft, setSecondsLeft] = useState(initialMode === 'mock20' ? 1800 : 900);
+  const [secondsLeft, setSecondsLeft] = useState(
+    initialMode === 'checkpoint1' ? 900 : 1800
+  );
   const [answers, setAnswers] = useState<Record<number, 'A' | 'B' | 'C' | 'D'>>({});
   const [result, setResult] = useState<SubmitResult | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -119,9 +123,12 @@ export const CheckpointPage: React.FC = () => {
     setStarted(false);
     setResult(null);
     setAnswers({});
-    setSecondsLeft(nextMode === 'mock20' ? 1800 : 900);
-    setSearchParams(nextMode === 'mock20' ? { mode: 'mock20' } : {});
+    setSecondsLeft(nextMode === 'checkpoint1' ? 900 : 1800);
+    setSearchParams(nextMode === 'checkpoint1' ? {} : { mode: nextMode });
   };
+
+  const isMockMode = examMode === 'mock20' || examMode === 'mock20b';
+  const activeMockBank = examMode === 'mock20b' ? N5_MOCK_EXAM_SET_B : N5_MOCK_EXAM_20;
 
   const loadHistory = async () => {
     if (!localStorage.getItem('access_token')) return;
@@ -151,10 +158,10 @@ export const CheckpointPage: React.FC = () => {
     setResult(null);
     setAnswers({});
 
-    if (examMode === 'mock20') {
+    if (isMockMode) {
       setDbBacked(false);
       setQuestions(
-        N5_MOCK_EXAM_20.map((q) => ({
+        activeMockBank.map((q) => ({
           id: q.id,
           section: q.section,
           topicTag: q.topicTag,
@@ -196,11 +203,11 @@ export const CheckpointPage: React.FC = () => {
   const handleSubmit = async () => {
     setSubmitting(true);
     try {
-      if (examMode === 'mock20') {
+      if (isMockMode) {
         const sectionTotals: Record<string, { ok: number; total: number }> = {};
         let correctCount = 0;
 
-        const details: GradedDetail[] = N5_MOCK_EXAM_20.map((q) => {
+        const details: GradedDetail[] = activeMockBank.map((q) => {
           const chosen = answers[q.id] ?? null;
           const ok = chosen === q.correctOption;
           if (ok) correctCount++;
@@ -212,7 +219,7 @@ export const CheckpointPage: React.FC = () => {
 
           if (!ok) {
             recordMistake({
-              id: `mock20-${q.id}`,
+              id: `${examMode}-${q.id}`,
               questionJp: q.questionText.vi,
               wrongChosen: chosen ? `${chosen}. ${q.options[chosen]}` : '(Bỏ trống)',
               correctAnswer: `${q.correctOption}. ${q.options[q.correctOption]}`,
@@ -236,7 +243,7 @@ export const CheckpointPage: React.FC = () => {
         Object.entries(sectionTotals).forEach(([sec, stat]) => {
           sectionScores[sec] = Math.round((stat.ok * 100) / Math.max(stat.total, 1));
         });
-        const overallPercent = Math.round((correctCount * 100) / N5_MOCK_EXAM_20.length);
+        const overallPercent = Math.round((correctCount * 100) / activeMockBank.length);
         const minSection = Math.min(...Object.values(sectionScores));
         const passed = overallPercent >= 80 && minSection >= 60;
 
@@ -324,10 +331,14 @@ export const CheckpointPage: React.FC = () => {
       <div className="border-b border-[#D8D4C9] pb-5 flex flex-wrap items-baseline justify-between gap-4">
         <div>
           <h1 className="font-serif-jp text-3xl font-bold text-[#1C242B]">
-            {examMode === 'mock20'
+            {examMode === 'mock20b'
               ? locale === 'vi'
-                ? 'Đề Thi Thử N5 Thực Chiến (20 câu · có dạng ★)'
-                : 'Full N5-Style Practice Mock Exam (20 Qs · with ★)'
+                ? 'Đề Thi Thử N5 Thực Chiến — Đề B (20 câu · có dạng ★)'
+                : 'Full N5-Style Practice Mock Exam — Set B (20 Qs · with ★)'
+              : examMode === 'mock20'
+              ? locale === 'vi'
+                ? 'Đề Thi Thử N5 Thực Chiến — Đề A (20 câu · có dạng ★)'
+                : 'Full N5-Style Practice Mock Exam — Set A (20 Qs · with ★)'
               : locale === 'vi'
               ? 'Bài kiểm tra N5-Style Practice Checkpoint 1'
               : 'N5-Style Practice Checkpoint 1'}
@@ -368,8 +379,21 @@ export const CheckpointPage: React.FC = () => {
           }`}
         >
           {locale === 'vi'
-            ? 'Đề Thi Thử N5 Thực Chiến (Units 1–10 · 20 câu · 30 phút)'
-            : 'Full N5-Style Mock Exam (Units 1–10 · 20 Qs · 30 min)'}
+            ? 'Đề Thi Thử N5 — Đề A (20 câu)'
+            : 'N5 Mock Exam — Set A (20 Qs)'}
+        </button>
+        <button
+          type="button"
+          onClick={() => switchMode('mock20b')}
+          className={`pb-3 -mb-[1px] border-b-2 cursor-pointer ${
+            examMode === 'mock20b'
+              ? 'border-[#1E3A5F] text-[#1C242B] font-bold'
+              : 'border-transparent text-[#5A6570] hover:text-[#1C242B]'
+          }`}
+        >
+          {locale === 'vi'
+            ? 'Đề Thi Thử N5 — Đề B (20 câu mới)'
+            : 'N5 Mock Exam — Set B (20 Fresh Qs)'}
         </button>
       </div>
 
@@ -377,10 +401,14 @@ export const CheckpointPage: React.FC = () => {
         <div className="bg-white border border-[#1C242B] p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-serif-jp text-xl font-bold text-[#1C242B]">
-              {examMode === 'mock20'
+              {examMode === 'mock20b'
                 ? locale === 'vi'
-                  ? 'Đề Thi Thử N5 Thực Chiến · 20 câu · 4 kỹ năng JLPT'
-                  : 'Full N5-Style Mock Exam · 20 Questions · 4 JLPT Sections'
+                  ? 'Đề Thi Thử N5 — Đề B · 20 câu mới · 4 kỹ năng JLPT'
+                  : 'N5-Style Mock Exam — Set B · 20 Fresh Questions · 4 JLPT Sections'
+                : examMode === 'mock20'
+                ? locale === 'vi'
+                  ? 'Đề Thi Thử N5 — Đề A · 20 câu · 4 kỹ năng JLPT'
+                  : 'N5-Style Mock Exam — Set A · 20 Questions · 4 JLPT Sections'
                 : locale === 'vi'
                 ? 'Checkpoint 1 (Units 1–3) · 4 Kỹ năng JLPT'
                 : 'Checkpoint 1 (Units 1–3) · 4 JLPT Sections'}
@@ -392,7 +420,7 @@ export const CheckpointPage: React.FC = () => {
             )}
           </div>
           <p className="text-sm text-[#5A6570]">
-            {examMode === 'mock20'
+            {isMockMode
               ? locale === 'vi'
                 ? 'Tổng hợp kiến thức toàn khóa Units 1–10: 5 câu Từ vựng/Kanji, 5 câu Ngữ pháp (gồm 3 câu dạng sắp xếp dấu sao ★ đặc trưng JLPT), 5 bài Đọc hiểu ngắn và 5 câu Nghe hiểu có audio tiếng Nhật. Câu sai tự động chuyển vào Sổ lỗi sai.'
                 : 'Covers all Units 1–10: 5 Vocab/Kanji, 5 Grammar (including 3 JLPT ★ sentence-ordering questions), 5 short Reading passages, and 5 Listening clips. Missed questions automatically enter your Mistake Notebook.'
@@ -405,10 +433,10 @@ export const CheckpointPage: React.FC = () => {
             onClick={handleStart}
             className="px-5 py-2.5 bg-[#1E3A5F] text-white text-sm font-semibold hover:bg-[#162C49] cursor-pointer"
           >
-            {examMode === 'mock20'
+            {isMockMode
               ? locale === 'vi'
-                ? 'Bắt đầu Đề Thi Thử 20 câu (30:00)'
-                : 'Start 20-Question Mock Exam (30:00)'
+                ? `Bắt đầu ${examMode === 'mock20b' ? 'Đề B' : 'Đề A'} — 20 câu (30:00)`
+                : `Start ${examMode === 'mock20b' ? 'Set B' : 'Set A'} — 20 Questions (30:00)`
               : locale === 'vi'
               ? 'Bắt đầu làm bài (15:00)'
               : 'Start Timed Checkpoint (15:00)'}

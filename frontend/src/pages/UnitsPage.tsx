@@ -191,9 +191,9 @@ const LINEAR_N5_PATH = [
   },
   {
     id: 102,
-    code: 'Mock N5',
-    title: { vi: 'Đề Thi Thử N5 Thực Chiến (20 câu · 30 phút · có dạng ★)', en: 'Full N5-Style Practice Mock Exam (20 Qs · 30 min · with ★)' },
-    jp: 'N5形式 模擬試験（20問）',
+    code: 'Mock A',
+    title: { vi: 'Đề Thi Thử N5 Thực Chiến — Đề A (20 câu · 30 phút · có dạng ★)', en: 'Full N5-Style Practice Mock Exam — Set A (20 Qs · 30 min · with ★)' },
+    jp: 'N5形式 模擬試験 A（20問）',
     canDo: {
       vi: 'Tổng hợp toàn bộ Units 1–10: 5 Từ vựng/Kanji, 5 Ngữ pháp (gồm dạng sắp xếp ★), 5 Đọc hiểu, 5 Nghe hiểu.',
       en: 'Covers Units 1–10: 5 Vocab/Kanji, 5 Grammar (including ★ star ordering), 5 Reading, 5 Listening.',
@@ -201,6 +201,62 @@ const LINEAR_N5_PATH = [
     status: { vi: 'Mở khóa', en: 'Unlocked' },
     locked: false,
     type: 'MOCK',
+    audioVerified: true,
+  },
+  {
+    id: 103,
+    code: 'Mock B',
+    title: { vi: 'Đề Thi Thử N5 Thực Chiến — Đề B (20 câu mới · 30 phút · có dạng ★)', en: 'Full N5-Style Practice Mock Exam — Set B (20 Fresh Qs · 30 min · with ★)' },
+    jp: 'N5形式 模擬試験 B（20問）',
+    canDo: {
+      vi: 'Đề số 2 hoàn toàn mới để kiểm tra lại năng lực thật mà không bị học thuộc đáp án Đề A.',
+      en: 'Second independent 20-question N5-Style exam to verify real mastery without memorizing Set A.',
+    },
+    status: { vi: 'Mở khóa', en: 'Unlocked' },
+    locked: false,
+    type: 'MOCK_B',
+    audioVerified: true,
+  },
+  {
+    id: 11,
+    code: 'N4 · U11',
+    title: { vi: 'Cầu nối N4: Thể Khả Năng (話せる) & ～ながら', en: 'N4 Bridge: Potential Form (話せる) & ～ながら' },
+    jp: 'にほんごが はなせます',
+    canDo: {
+      vi: 'Chia động từ sang Thể Khả năng (Nhóm I/II/III) và diễn đạt hai hành động song song (～ながら).',
+      en: 'Form Potential verbs across Groups I/II/III and express simultaneous actions with ～ながら.',
+    },
+    status: { vi: 'Cầu nối N4', en: 'N4 Bridge' },
+    locked: false,
+    type: 'UNIT',
+    audioVerified: true,
+  },
+  {
+    id: 12,
+    code: 'N4 · U12',
+    title: { vi: 'Cầu nối N4: Cho & Nhận (あげる・もらう・くれる)', en: 'N4 Bridge: Giving & Receiving (あげる・もらう・くれる)' },
+    jp: 'プレゼントを くれました',
+    canDo: {
+      vi: 'Phân biệt chính xác あげる / もらう / くれる và diễn đạt làm giúp nhau (～てくれる・～てもらう).',
+      en: 'Master giver/receiver perspective and favors (～てくれる / ～てもらう).',
+    },
+    status: { vi: 'Cầu nối N4', en: 'N4 Bridge' },
+    locked: false,
+    type: 'UNIT',
+    audioVerified: true,
+  },
+  {
+    id: 13,
+    code: 'N4 · U13',
+    title: { vi: 'Cầu nối N4: Thể Ý Chí (～ようと思う) & Điều Kiện ～ば', en: 'N4 Bridge: Volitional Form & ～ば Conditionals' },
+    jp: 'いこうと おもっています',
+    canDo: {
+      vi: 'Diễn đạt dự định chắc chắn (～ようと思っています), điều kiện ～ば và mức độ quá (～すぎる).',
+      en: 'Express intentions (～ようと思っています), ～ば conditionals, and excess (～すぎる).',
+    },
+    status: { vi: 'Cầu nối N4', en: 'N4 Bridge' },
+    locked: false,
+    type: 'UNIT',
     audioVerified: true,
   },
 ];
@@ -270,7 +326,7 @@ export const UnitsPage: React.FC = () => {
           </thead>
           <tbody className="divide-y divide-[#E5E2D9]">
             {LINEAR_N5_PATH.map((item) => (
-              <tr key={item.id} className={item.type === 'CHECKPOINT' || item.type === 'MOCK' ? 'bg-white' : ''}>
+              <tr key={item.id} className={item.type === 'CHECKPOINT' || item.type === 'MOCK' || item.type === 'MOCK_B' ? 'bg-white' : ''}>
                 <td className="py-4 pr-4 align-top font-semibold text-[#1C242B]">{item.code}</td>
                 <td className="py-4 pr-4 align-top space-y-1">
                   <div className="font-semibold text-[#1C242B]">
@@ -324,6 +380,8 @@ export const UnitsPage: React.FC = () => {
                             ? '/kana'
                             : item.type === 'MOCK'
                             ? '/checkpoint?mode=mock20'
+                            : item.type === 'MOCK_B'
+                            ? '/checkpoint?mode=mock20b'
                             : item.type === 'CHECKPOINT'
                             ? '/checkpoint'
                             : `/microlearning?unit=${item.id}`
@@ -340,8 +398,12 @@ export const UnitsPage: React.FC = () => {
                             : 'Take Kana Check (>= 90%)'
                           : item.type === 'MOCK'
                           ? locale === 'vi'
-                            ? 'Thi thử 20 câu →'
-                            : 'Take 20-Q Mock →'
+                            ? 'Thi thử Đề A (20 câu) →'
+                            : 'Take Set A (20-Q) →'
+                          : item.type === 'MOCK_B'
+                          ? locale === 'vi'
+                            ? 'Thi thử Đề B (20 câu) →'
+                            : 'Take Set B (20-Q) →'
                           : item.type === 'CHECKPOINT'
                           ? locale === 'vi'
                             ? 'Mở Checkpoint'

@@ -53,3 +53,10 @@
 - [x] Added **Full 20-Question N5-Style Practice Mock Exam (30 min)** (`n5MockExam20.ts`) on `/checkpoint` covering all 4 JLPT sections (5 Vocab/Kanji, 5 Grammar including 3 authentic JLPT `★` 4-slot sentence-ordering questions, 5 Reading passages, 5 Listening clips) with `>= 80%` overall + `>= 60%` sectional floor grading and pre-written explanations for every option.
 - [x] Added **JLPT N5 Reference Lab (`/reference`)**: **100 Essential N5 Kanji** (`n5Kanji100.ts`) with Âm Hán Việt / English mnemonics, audio compounds, an interactive HTML5 Canvas **Kanji Writing Pad** (`KanjiWritingPad.tsx`) with ghost trace guide, a **10-Question Kanji Quiz**, and a **10-Particle + 18-Pattern N5 Grammar Cheat Sheet** (`n5GrammarSheet.ts`).
 - [x] Added route-level **React.lazy code-splitting** in `App.tsx` (reducing main bundle from 611 kB to 351 kB with zero chunk warnings) and backend **JUnit 5 unit tests** (`JsonSchemaValidatorServiceTest` & `StreakServiceTest`).
+
+---
+
+## Phase B — Mock Exam Set B, N4 Starter Bridge & Listening Minimal-Pair Trainer (Completed)
+- [x] Added **N5-Style Practice Mock Exam — Set B (20 fresh questions · 30 min · 3 new ★ ordering questions)** (`n5MockExamSetB.ts`) wired into `/checkpoint?mode=mock20b` and `/units`.
+- [x] Added **JLPT N4 Starter Bridge (Units 11–13 · 15 active-production cards)** (`n4BridgeUnits11To13.ts`): Potential Form + `～ながら`, Giving/Receiving (`あげる・もらう・くれる` + favors), and Volitional Form (`～ようと思っています`) + `～ば` / `～すぎる`.
+- [x] Added **Long-Vowel (`ー`) & Small-Tsu (`っ`) Minimal-Pair Ear Trainer** (`MinimalPairEarTrainer.tsx`) inside `/games` with mora beat breakdowns and side-by-side audio comparison.

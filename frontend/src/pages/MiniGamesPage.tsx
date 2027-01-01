@@ -8,8 +8,9 @@ import { TokyoCafeRush } from '../components/TokyoCafeRush';
 import { MiniGoGame } from '../components/MiniGoGame';
 import { MiniShogiGame } from '../components/MiniShogiGame';
 import { VerbConjugationDrill } from '../components/VerbConjugationDrill';
+import { MinimalPairEarTrainer } from '../components/MinimalPairEarTrainer';
 
-type GameTab = 'verbs' | 'cafe' | 'listen' | 'match' | 'go' | 'shogi';
+type GameTab = 'verbs' | 'ear' | 'cafe' | 'listen' | 'match' | 'go' | 'shogi';
 
 interface AudioSprintWord {
   jp: string;
@@ -226,6 +227,17 @@ export const MiniGamesPage: React.FC = () => {
         </button>
         <button
           type="button"
+          onClick={() => setTab('ear')}
+          className={`pb-3 -mb-[1px] border-b-2 cursor-pointer ${
+            tab === 'ear'
+              ? 'border-[#1E3A5F] text-[#1C242B] font-bold'
+              : 'border-transparent text-[#5A6570] hover:text-[#1C242B]'
+          }`}
+        >
+          {locale === 'vi' ? 'Luyện tai Trường âm & っ' : 'Long-Vowel & っ Ear'}
+        </button>
+        <button
+          type="button"
           onClick={() => setTab('cafe')}
           className={`pb-3 -mb-[1px] border-b-2 cursor-pointer ${
             tab === 'cafe'
@@ -283,8 +295,9 @@ export const MiniGamesPage: React.FC = () => {
         </button>
       </div>
 
-      {/* GAME 0: Verb Drill & Tokyo Café Rush */}
+      {/* GAME 0: Verb Drill, Ear Trainer & Tokyo Café Rush */}
       {tab === 'verbs' && <VerbConjugationDrill />}
+      {tab === 'ear' && <MinimalPairEarTrainer />}
       {tab === 'cafe' && <TokyoCafeRush />}
       {tab === 'go' && <MiniGoGame />}
       {tab === 'shogi' && <MiniShogiGame />}
