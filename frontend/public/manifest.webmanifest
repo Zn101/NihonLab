@@ -1,0 +1,17 @@
+{
+  "name": "NihonLab — JLPT N5 & N4 Study Lab",
+  "short_name": "NihonLab",
+  "description": "Free Japanese N5 & N4 active-recall study, 160 Kanji writing pad, verb drills, and JLPT-style mock exams.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F6F2",
+  "theme_color": "#1E3A5F",
+  "icons": [
+    {
+      "src": "/hanko-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

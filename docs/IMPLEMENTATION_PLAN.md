@@ -60,3 +60,11 @@
 - [x] Added **N5-Style Practice Mock Exam — Set B (20 fresh questions · 30 min · 3 new ★ ordering questions)** (`n5MockExamSetB.ts`) wired into `/checkpoint?mode=mock20b` and `/units`.
 - [x] Added **JLPT N4 Starter Bridge (Units 11–13 · 15 active-production cards)** (`n4BridgeUnits11To13.ts`): Potential Form + `～ながら`, Giving/Receiving (`あげる・もらう・くれる` + favors), and Volitional Form (`～ようと思っています`) + `～ば` / `～すぎる`.
 - [x] Added **Long-Vowel (`ー`) & Small-Tsu (`っ`) Minimal-Pair Ear Trainer** (`MinimalPairEarTrainer.tsx`) inside `/games` with mora beat breakdowns and side-by-side audio comparison.
+
+---
+
+## Phase C — Full N4 Core Curriculum, N4 Mock Exam, 60 N4 Kanji & PWA Backup (Completed)
+- [x] Authored **N4 Bridge Units 14–16 (15 active-production cards)** (`n4Units14To16.ts`): Passive Form + `～ておく`, Causative Form (`～させる`) + `～てしまう`, and Core Keigo (Honorifics vs Humble) + `～ようになる / ～ようにする` — bringing total curriculum to **16 Units (80 active cards)**.
+- [x] Authored **20-Question JLPT N4-Style Practice Mock Exam (with 3 N4 ★ ordering questions)** (`n4MockExam20.ts`) wired into `/checkpoint?mode=n4mock` (60 total timed exam questions across N5 Set A, N5 Set B, and N4 Mock).
+- [x] Added **60 Essential JLPT N4 Kanji** (`n4Kanji60.ts`) with an N5/N4 level toggle in `/reference` (**160 Kanji total** with Âm Hán Việt, audio compounds, Canvas Writing Pad, and 10-question Quiz).
+- [x] Added **PWA Web Manifest & Hanko SVG App Icon** (`manifest.webmanifest`, `hanko-icon.svg`) plus one-click **JSON Study Progress Export / Import Backup** in `HankoStampBook.tsx`.

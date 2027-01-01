@@ -306,7 +306,7 @@ export const MicrolearningPage: React.FC = () => {
               ← {locale === 'vi' ? 'Lộ trình N5' : 'N5 Path'}
             </Link>
             <span className="text-[#CFCAC0] mr-1">|</span>
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((u) => (
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].map((u) => (
               <button
                 key={u}
                 type="button"

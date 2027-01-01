@@ -259,6 +259,62 @@ const LINEAR_N5_PATH = [
     type: 'UNIT',
     audioVerified: true,
   },
+  {
+    id: 14,
+    code: 'N4 · U14',
+    title: { vi: 'Cầu nối N4: Thể Bị Động & ～ておく (Chuẩn bị sẵn)', en: 'N4 Bridge: Passive Form & ～ておく (Preparation)' },
+    jp: 'あめに ふられました',
+    canDo: {
+      vi: 'Chia Thể Bị động (～られる), hiểu bị động phiền toái và báo cáo làm sẵn trước (～ておく).',
+      en: 'Master Passive verbs (～られる), adversative passive, and advance prep (～ておく).',
+    },
+    status: { vi: 'Cầu nối N4', en: 'N4 Bridge' },
+    locked: false,
+    type: 'UNIT',
+    audioVerified: true,
+  },
+  {
+    id: 15,
+    code: 'N4 · U15',
+    title: { vi: 'Cầu nối N4: Thể Sai Khiến (～させる) & ～てしまう', en: 'N4 Bridge: Causative Form & ～てしまう' },
+    jp: 'かえらせて ください',
+    canDo: {
+      vi: 'Chia Thể Sai khiến để xin phép lịch sự (～させてください) và dùng ～てしまう (lỡ làm / xong hết).',
+      en: 'Form Causative verbs for polite requests (～させてください) and ～てしまう.',
+    },
+    status: { vi: 'Cầu nối N4', en: 'N4 Bridge' },
+    locked: false,
+    type: 'UNIT',
+    audioVerified: true,
+  },
+  {
+    id: 16,
+    code: 'N4 · U16',
+    title: { vi: 'Cầu nối N4: Kính Ngữ Cốt Lõi (敬語) & ～ようになる', en: 'N4 Bridge: Core Keigo (Honorifics) & ～ようになる' },
+    jp: 'いらっしゃいますか',
+    canDo: {
+      vi: 'Phân biệt Tôn kính ngữ vs Khiêm nhường ngữ công sở và nói về thay đổi năng lực (～ようになる).',
+      en: 'Distinguish Honorific vs Humble Keigo and describe ability changes (～ようになる).',
+    },
+    status: { vi: 'Cầu nối N4', en: 'N4 Bridge' },
+    locked: false,
+    type: 'UNIT',
+    audioVerified: true,
+  },
+  {
+    id: 104,
+    code: 'Mock N4',
+    title: { vi: 'Đề Thi Thử JLPT N4 Thực Chiến (20 câu · 30 phút · có dạng ★)', en: 'Full JLPT N4-Style Practice Mock Exam (20 Qs · 30 min · with ★)' },
+    jp: 'N4形式 模擬試験（20問）',
+    canDo: {
+      vi: 'Tổng hợp toàn bộ Cầu nối N4 (Units 11–16): 5 Kanji/Từ vựng N4, 5 Ngữ pháp N4 (gồm 3 câu ★), 5 Đọc hiểu, 5 Nghe hiểu.',
+      en: 'Covers Units 11–16: 5 N4 Vocab/Kanji, 5 N4 Grammar (with 3 ★ questions), 5 Reading, 5 Listening.',
+    },
+    status: { vi: 'Mở khóa', en: 'Unlocked' },
+    locked: false,
+    type: 'MOCK_N4',
+    audioVerified: true,
+  },
 ];
 
 const UNIT_1_DIALOGUE = [
@@ -326,7 +382,7 @@ export const UnitsPage: React.FC = () => {
           </thead>
           <tbody className="divide-y divide-[#E5E2D9]">
             {LINEAR_N5_PATH.map((item) => (
-              <tr key={item.id} className={item.type === 'CHECKPOINT' || item.type === 'MOCK' || item.type === 'MOCK_B' ? 'bg-white' : ''}>
+              <tr key={item.id} className={item.type === 'CHECKPOINT' || item.type === 'MOCK' || item.type === 'MOCK_B' || item.type === 'MOCK_N4' ? 'bg-white' : ''}>
                 <td className="py-4 pr-4 align-top font-semibold text-[#1C242B]">{item.code}</td>
                 <td className="py-4 pr-4 align-top space-y-1">
                   <div className="font-semibold text-[#1C242B]">
@@ -382,6 +438,8 @@ export const UnitsPage: React.FC = () => {
                             ? '/checkpoint?mode=mock20'
                             : item.type === 'MOCK_B'
                             ? '/checkpoint?mode=mock20b'
+                            : item.type === 'MOCK_N4'
+                            ? '/checkpoint?mode=n4mock'
                             : item.type === 'CHECKPOINT'
                             ? '/checkpoint'
                             : `/microlearning?unit=${item.id}`
@@ -404,6 +462,10 @@ export const UnitsPage: React.FC = () => {
                           ? locale === 'vi'
                             ? 'Thi thử Đề B (20 câu) →'
                             : 'Take Set B (20-Q) →'
+                          : item.type === 'MOCK_N4'
+                          ? locale === 'vi'
+                            ? 'Thi thử N4 (20 câu) →'
+                            : 'Take N4 Mock (20-Q) →'
                           : item.type === 'CHECKPOINT'
                           ? locale === 'vi'
                             ? 'Mở Checkpoint'

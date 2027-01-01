@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useLearningState } from '../context/LearningStateContext';
@@ -18,6 +18,53 @@ export const HankoStampBook: React.FC = () => {
   const locale: Locale = i18n.language === 'en' ? 'en' : 'vi';
   const { kanaCheckPassed, completedUnits, checkpoint1Passed, currentStreak } =
     useLearningState();
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [backupMsg, setBackupMsg] = useState<string | null>(null);
+
+  const handleExportProgress = () => {
+    const payload: Record<string, string> = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && (key.startsWith('ng_') || key === 'ui_locale')) {
+        const val = localStorage.getItem(key);
+        if (val !== null) payload[key] = val;
+      }
+    }
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `nihonlab-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    setBackupMsg(
+      locale === 'vi'
+        ? 'Đã tải xuống file sao lưu tiến độ (.json).'
+        : 'Downloaded progress backup (.json).'
+    );
+  };
+
+  const handleImportProgress = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || '{}')) as Record<string, unknown>;
+        Object.entries(parsed).forEach(([k, v]) => {
+          if ((k.startsWith('ng_') || k === 'ui_locale') && typeof v === 'string') {
+            localStorage.setItem(k, v);
+          }
+        });
+        window.location.reload();
+      } catch {
+        setBackupMsg(
+          locale === 'vi' ? 'File sao lưu không hợp lệ.' : 'Invalid backup JSON file.'
+        );
+      }
+    };
+    reader.readAsText(file);
+  };
 
   const stamps: StampDef[] = [
     {
@@ -126,6 +173,37 @@ export const HankoStampBook: React.FC = () => {
             </div>
           </Link>
         ))}
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5A6570] pt-1">
+        <span>
+          {backupMsg ??
+            (locale === 'vi'
+              ? 'Sao lưu toàn bộ chuỗi ngày học, dấu Hanko & Sổ lỗi sai để mang sang thiết bị khác:'
+              : 'Back up your streak, Hanko stamps & Mistake Notebook to move across devices:')}
+        </span>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={handleExportProgress}
+            className="font-semibold text-[#1E3A5F] underline underline-offset-4 hover:text-[#C83E2B] cursor-pointer"
+          >
+            {locale === 'vi' ? 'Xuất sao lưu (.json)' : 'Export backup (.json)'}
+          </button>
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className="font-medium text-[#5A6570] underline underline-offset-4 hover:text-[#1C242B] cursor-pointer"
+          >
+            {locale === 'vi' ? 'Khôi phục từ file' : 'Restore from file'}
+          </button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="application/json"
+            onChange={handleImportProgress}
+            className="hidden"
+          />
+        </div>
       </div>
     </section>
   );

@@ -3,12 +3,14 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Locale } from '../types/domain';
 import { KANJI_CATEGORIES, KanjiCategory, KanjiItem, N5_KANJI_100 } from '../data/n5Kanji100';
+import { N4_KANJI_60 } from '../data/n4Kanji60';
 import { N5_GRAMMAR_PATTERNS, N5_PARTICLES } from '../data/n5GrammarSheet';
 import { KanjiWritingPad } from '../components/KanjiWritingPad';
 import { speakJapanese } from '../utils/japaneseAudio';
 import { useLearningState } from '../context/LearningStateContext';
 
 type LabTab = 'kanji' | 'quiz' | 'grammar';
+type KanjiLevel = 'n5' | 'n4';
 
 export const ReferenceLabPage: React.FC = () => {
   const { i18n } = useTranslation();
@@ -16,9 +18,19 @@ export const ReferenceLabPage: React.FC = () => {
   const { completeStudyActivity, recordMistake } = useLearningState();
 
   const [tab, setTab] = useState<LabTab>('kanji');
+  const [kanjiLevel, setKanjiLevel] = useState<KanjiLevel>('n5');
   const [category, setCategory] = useState<'all' | KanjiCategory>('all');
   const [query, setQuery] = useState('');
   const [selectedKanji, setSelectedKanji] = useState<KanjiItem>(N5_KANJI_100[0]);
+
+  const activeKanjiSet = kanjiLevel === 'n4' ? N4_KANJI_60 : N5_KANJI_100;
+
+  const switchKanjiLevel = (lvl: KanjiLevel) => {
+    setKanjiLevel(lvl);
+    setCategory('all');
+    setQuery('');
+    setSelectedKanji(lvl === 'n4' ? N4_KANJI_60[0] : N5_KANJI_100[0]);
+  };
 
   // --- 10-Question Kanji Quiz State ---
   const [quizStarted, setQuizStarted] = useState(false);
@@ -30,7 +42,7 @@ export const ReferenceLabPage: React.FC = () => {
 
   const filteredKanji = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return N5_KANJI_100.filter((item) => {
+    return activeKanjiSet.filter((item) => {
       if (category !== 'all' && item.category !== category) return false;
       if (!q) return true;
       return (
@@ -43,10 +55,10 @@ export const ReferenceLabPage: React.FC = () => {
         item.examples.some((ex) => ex.word.includes(q) || ex.reading.includes(q))
       );
     });
-  }, [category, query]);
+  }, [activeKanjiSet, category, query]);
 
   const startKanjiQuiz = () => {
-    const base = filteredKanji.length >= 10 ? filteredKanji : N5_KANJI_100;
+    const base = filteredKanji.length >= 10 ? filteredKanji : activeKanjiSet;
     const shuffled = [...base].sort(() => Math.random() - 0.5).slice(0, 10);
     setQuizPool(shuffled);
     setQuizIndex(0);
@@ -59,11 +71,11 @@ export const ReferenceLabPage: React.FC = () => {
   const currentQuizItem = quizPool[quizIndex];
   const quizOptions = useMemo(() => {
     if (!currentQuizItem) return [];
-    const distractors = N5_KANJI_100.filter((k) => k.char !== currentQuizItem.char)
+    const distractors = activeKanjiSet.filter((k) => k.char !== currentQuizItem.char)
       .sort(() => Math.random() - 0.5)
       .slice(0, 3);
     return [currentQuizItem, ...distractors].sort(() => Math.random() - 0.5);
-  }, [currentQuizItem, quizIndex]);
+  }, [activeKanjiSet, currentQuizItem, quizIndex]);
 
   const handleQuizAnswer = (picked: KanjiItem) => {
     if (!currentQuizItem || quizChosen) return;
@@ -104,13 +116,13 @@ export const ReferenceLabPage: React.FC = () => {
         <div>
           <h1 className="font-serif-jp text-3xl font-bold text-[#1C242B]">
             {locale === 'vi'
-              ? 'Kho Tra Cứu JLPT N5 · 100 Kanji & Ngữ Pháp'
-              : 'JLPT N5 Reference Lab · 100 Kanji & Grammar'}
+              ? 'Kho Tra Cứu JLPT N5 & N4 · 160 Kanji & Ngữ Pháp'
+              : 'JLPT N5 & N4 Reference Lab · 160 Kanji & Grammar'}
           </h1>
           <p className="mt-2 text-sm text-[#5A6570] max-w-2xl">
             {locale === 'vi'
-              ? 'Tra cứu nhanh 100 chữ Kanji cốt lõi N5 kèm âm Hán Việt, ví dụ phát âm, ô tập viết trực tiếp và bảng tóm tắt 10 trợ từ + 18 mẫu câu Units 1–10.'
-              : 'Browse 100 core JLPT N5 Kanji with component mnemonics, audio compounds, an interactive writing pad, plus a full particle & grammar cheat sheet.'}
+              ? 'Tra cứu nhanh 100 chữ Kanji N5 + 60 chữ Kanji N4 kèm âm Hán Việt, ví dụ phát âm, ô tập viết trực tiếp và bảng tóm tắt 10 trợ từ + 18 mẫu câu cốt lõi.'
+              : 'Browse 100 JLPT N5 + 60 N4 Kanji with mnemonics, audio compounds, an interactive writing pad, plus a full particle & grammar cheat sheet.'}
           </p>
         </div>
         <Link
@@ -132,7 +144,7 @@ export const ReferenceLabPage: React.FC = () => {
               : 'border-transparent text-[#5A6570] hover:text-[#1C242B]'
           }`}
         >
-          {locale === 'vi' ? '100 Kanji N5 & Tập viết' : '100 N5 Kanji & Writing Pad'}
+          {locale === 'vi' ? '160 Kanji (N5 + N4) & Tập viết' : '160 Kanji (N5 + N4) & Writing Pad'}
         </button>
         <button
           type="button"
@@ -163,7 +175,29 @@ export const ReferenceLabPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left: Search, Categories & Kanji Grid */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => switchKanjiLevel('n5')}
+                className={`px-3 py-1.5 border text-xs font-bold cursor-pointer ${
+                  kanjiLevel === 'n5'
+                    ? 'bg-[#1C242B] text-white border-[#1C242B]'
+                    : 'bg-white text-[#5A6570] border-[#D8D4C9]'
+                }`}
+              >
+                JLPT N5 (100)
+              </button>
+              <button
+                type="button"
+                onClick={() => switchKanjiLevel('n4')}
+                className={`px-3 py-1.5 border text-xs font-bold cursor-pointer ${
+                  kanjiLevel === 'n4'
+                    ? 'bg-[#C83E2B] text-white border-[#C83E2B]'
+                    : 'bg-white text-[#C83E2B] border-[#E7C6C0]'
+                }`}
+              >
+                JLPT N4 (60)
+              </button>
               <input
                 type="text"
                 value={query}
@@ -173,10 +207,10 @@ export const ReferenceLabPage: React.FC = () => {
                     ? 'Tìm Kanji, âm Hán Việt (vd: NHẬT, ga, ăn)...'
                     : 'Search Kanji, meaning, reading...'
                 }
-                className="flex-1 min-w-[220px] px-3.5 py-2 border border-[#1C242B] bg-white text-sm focus:outline-none focus:border-[#1E3A5F]"
+                className="flex-1 min-w-[200px] px-3.5 py-1.5 border border-[#1C242B] bg-white text-sm focus:outline-none focus:border-[#1E3A5F]"
               />
               <span className="self-center text-xs font-mono text-[#5A6570]">
-                {filteredKanji.length} / 100
+                {filteredKanji.length} / {activeKanjiSet.length}
               </span>
             </div>
 
