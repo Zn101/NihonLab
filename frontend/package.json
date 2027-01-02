@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "i18next": "^24.2.3",
-    "lucide-react": "^0.475.0",
+    "lucide-react": "^1.97.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-i18next": "^15.4.1",
