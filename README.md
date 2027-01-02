@@ -17,6 +17,11 @@ Free, zero-cost, bilingual (**Vietnamese + Âm Hán Việt** / **English + Compo
 - **PWA-Ready + GitHub Actions CI & Pages Deploy:**
   - Automated CI (`frontend` build + `backend` JUnit 5 tests) and static GitHub Pages deployment (`.github/workflows/`).
 
+## Navigation & Documentation
+- **[Codebase Map (`docs/CODE_MAP.md`)](docs/CODE_MAP.md)** — Quick signpost mapping every route, feature slice, function, API endpoint, and bug-routing target.
+- **[Engineering Spec (`docs/ENGINEERING_SPEC.md`)](docs/ENGINEERING_SPEC.md)** — SRS v1.3 architectural rules & constraints.
+- **[Implementation Plan (`docs/IMPLEMENTATION_PLAN.md`)](docs/IMPLEMENTATION_PLAN.md)** — Completed phases & roadmap.
+
 ## Quick Start
 
 ### Frontend Only (Instant Study Mode — Zero Setup)
