@@ -114,6 +114,7 @@
 | Environment template | `.env.example` | Documents all DB, JWT, CORS, LLM, CAPTCHA, Redis & Vite vars |
 | Backend config & MySQL | `backend/src/main/resources/application.yml`, `docker-compose.yml` | Port `8080` API, MySQL 8.0 on host port `3307` |
 | DB schema & AI schema | `backend/src/main/resources/db/migration/V1__init_schema.sql`, `V2__security_audit_logs.sql`, `schemas/generated-question.schema.json` | Flyway tables (`V1` core + `V2` audit logs) & Draft 2020-12 question validator |
-| Backend tests | `backend/src/test/java/com/nihongogo/` | `JsonSchemaValidatorServiceTest`, `StreakServiceTest`, `JwtServiceTest` |
-| CI & Pages deploy | `.github/workflows/ci.yml`, `.github/workflows/deploy-pages.yml` | Automated frontend build, backend `./mvnw test`, static Pages deploy |
+| Backend tests & coverage | `backend/src/test/java/com/nihongogo/` | `AuthServiceTest`, `AssessmentServiceTest`, `AdminSecurityWebMvcTest`, `JwtServiceTest`, `TokenRevocationServiceTest`, `StreakServiceTest`, `JsonSchemaValidatorServiceTest`, `FlywayMysqlIntegrationTest` + JaCoCo |
+| Frontend tests (Vitest) | `frontend/src/features/**/__tests__/*.test.ts` | `curriculumIntegrity.test.ts` (95 cards), `examsAndKanjiIntegrity.test.ts` (80 exam Qs + 200 Kanji) |
+| CI, Security & Pages deploy | `.github/workflows/{ci,security,deploy-pages}.yml`, `.github/dependabot.yml` | Vitest + Vite build, Maven tests + JaCoCo, CodeQL SAST + npm audit, Dependabot, static Pages deploy |
 | Living specs | `docs/ENGINEERING_SPEC.md`, `docs/IMPLEMENTATION_PLAN.md` | SRS v1.3 engineering contract & milestone tracker |
