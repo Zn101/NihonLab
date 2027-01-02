@@ -306,7 +306,7 @@ export const MicrolearningPage: React.FC = () => {
               ← {locale === 'vi' ? 'Lộ trình N5' : 'N5 Path'}
             </Link>
             <span className="text-[#CFCAC0] mr-1">|</span>
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].map((u) => (
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19].map((u) => (
               <button
                 key={u}
                 type="button"
@@ -314,12 +314,14 @@ export const MicrolearningPage: React.FC = () => {
                 className={`px-2 py-0.5 border font-semibold cursor-pointer ${
                   activeDeck.unitNumber === u
                     ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]'
+                    : u >= 17
+                    ? 'bg-[#EFF5F1] text-[#3D6B52] border-[#B8D2C2] hover:border-[#3D6B52]'
                     : u >= 11
                     ? 'bg-[#FDF1EF] text-[#C83E2B] border-[#E7C6C0] hover:border-[#C83E2B]'
                     : 'bg-white text-[#5A6570] border-[#D8D4C9] hover:text-[#1C242B]'
                 }`}
               >
-                {u >= 11 ? `N4·${u}` : `U${u}`}
+                {u >= 17 ? `N3·${u}` : u >= 11 ? `N4·${u}` : `U${u}`}
               </button>
             ))}
           </div>

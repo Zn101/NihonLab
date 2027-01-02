@@ -68,3 +68,11 @@
 - [x] Authored **20-Question JLPT N4-Style Practice Mock Exam (with 3 N4 ★ ordering questions)** (`n4MockExam20.ts`) wired into `/checkpoint?mode=n4mock` (60 total timed exam questions across N5 Set A, N5 Set B, and N4 Mock).
 - [x] Added **60 Essential JLPT N4 Kanji** (`n4Kanji60.ts`) with an N5/N4 level toggle in `/reference` (**160 Kanji total** with Âm Hán Việt, audio compounds, Canvas Writing Pad, and 10-question Quiz).
 - [x] Added **PWA Web Manifest & Hanko SVG App Icon** (`manifest.webmanifest`, `hanko-icon.svg`) plus one-click **JSON Study Progress Export / Import Backup** in `HankoStampBook.tsx`.
+
+---
+
+## Phase D — JLPT N3 Bridge, 200-Kanji Lab, GitHub Actions CI & Pages Deploy (Completed)
+- [x] Authored **JLPT N3 Bridge Units 17–19 (15 active-production cards)** (`n3BridgeUnits17To19.ts`): `ために` vs `ように`, `ことにする / ことになる`, `はずだ`, `おかげで` vs `せいで`, `うちに`, `たびに`, `わけではない`, `てばかり`, `っぱなし`, `がち`, `に対して` — bringing total curriculum to **19 Units (95 active cards)**.
+- [x] Authored **20-Question JLPT N3-Style Practice Mock Exam (with 3 N3 ★ ordering questions)** (`n3MockExam20.ts`) wired into `/checkpoint?mode=n3mock` (**4 full 20-question mock exams = 80 timed exam questions**).
+- [x] Added **40 Essential JLPT N3 Kanji** (`n3Kanji40.ts`) with N5/N4/N3 toggle in `/reference` (**200 Kanji total**).
+- [x] Added **GitHub Actions CI** (`.github/workflows/ci.yml`: frontend Vite build + backend JUnit 5 tests) and **GitHub Pages Deploy** (`.github/workflows/deploy-pages.yml` with `VITE_BASE_PATH=/NihonLab/` and SPA `404.html` fallback), plus updated `README.md`.

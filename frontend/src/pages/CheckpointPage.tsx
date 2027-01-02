@@ -8,8 +8,9 @@ import { apiFetch } from '../api/client';
 import { N5_MOCK_EXAM_20 } from '../data/n5MockExam20';
 import { N5_MOCK_EXAM_SET_B } from '../data/n5MockExamSetB';
 import { N4_MOCK_EXAM_20 } from '../data/n4MockExam20';
+import { N3_MOCK_EXAM_20 } from '../data/n3MockExam20';
 
-type ExamMode = 'checkpoint1' | 'mock20' | 'mock20b' | 'n4mock';
+type ExamMode = 'checkpoint1' | 'mock20' | 'mock20b' | 'n4mock' | 'n3mock';
 
 interface CheckpointQuestion {
   id: number;
@@ -104,7 +105,9 @@ export const CheckpointPage: React.FC = () => {
 
   const rawMode = searchParams.get('mode');
   const initialMode: ExamMode =
-    rawMode === 'n4mock'
+    rawMode === 'n3mock'
+      ? 'n3mock'
+      : rawMode === 'n4mock'
       ? 'n4mock'
       : rawMode === 'mock20b'
       ? 'mock20b'
@@ -134,9 +137,15 @@ export const CheckpointPage: React.FC = () => {
     setSearchParams(nextMode === 'checkpoint1' ? {} : { mode: nextMode });
   };
 
-  const isMockMode = examMode === 'mock20' || examMode === 'mock20b' || examMode === 'n4mock';
+  const isMockMode =
+    examMode === 'mock20' ||
+    examMode === 'mock20b' ||
+    examMode === 'n4mock' ||
+    examMode === 'n3mock';
   const activeMockBank =
-    examMode === 'n4mock'
+    examMode === 'n3mock'
+      ? N3_MOCK_EXAM_20
+      : examMode === 'n4mock'
       ? N4_MOCK_EXAM_20
       : examMode === 'mock20b'
       ? N5_MOCK_EXAM_SET_B
@@ -343,7 +352,11 @@ export const CheckpointPage: React.FC = () => {
       <div className="border-b border-[#D8D4C9] pb-5 flex flex-wrap items-baseline justify-between gap-4">
         <div>
           <h1 className="font-serif-jp text-3xl font-bold text-[#1C242B]">
-            {examMode === 'n4mock'
+            {examMode === 'n3mock'
+              ? locale === 'vi'
+                ? 'Đề Thi Thử JLPT N3 Thực Chiến (20 câu · có dạng ★)'
+                : 'Full JLPT N3-Style Practice Mock Exam (20 Qs · with ★)'
+              : examMode === 'n4mock'
               ? locale === 'vi'
                 ? 'Đề Thi Thử JLPT N4 Thực Chiến (20 câu · có dạng ★)'
                 : 'Full JLPT N4-Style Practice Mock Exam (20 Qs · with ★)'
@@ -424,13 +437,30 @@ export const CheckpointPage: React.FC = () => {
             ? 'Đề Thi Thử N4 (Units 11–16 · 20 câu)'
             : 'N4 Mock Exam (Units 11–16 · 20 Qs)'}
         </button>
+        <button
+          type="button"
+          onClick={() => switchMode('n3mock')}
+          className={`pb-3 -mb-[1px] border-b-2 cursor-pointer ${
+            examMode === 'n3mock'
+              ? 'border-[#3D6B52] text-[#3D6B52] font-bold'
+              : 'border-transparent text-[#5A6570] hover:text-[#3D6B52]'
+          }`}
+        >
+          {locale === 'vi'
+            ? 'Đề Thi Thử N3 (Units 17–19 · 20 câu)'
+            : 'N3 Mock Exam (Units 17–19 · 20 Qs)'}
+        </button>
       </div>
 
       {!started ? (
         <div className="bg-white border border-[#1C242B] p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-serif-jp text-xl font-bold text-[#1C242B]">
-              {examMode === 'n4mock'
+              {examMode === 'n3mock'
+                ? locale === 'vi'
+                  ? 'Đề Thi Thử JLPT N3 · 20 câu · 4 kỹ năng (おかげで/せいで, うちに, ばかり)'
+                  : 'JLPT N3-Style Mock Exam · 20 Questions · 4 Sections'
+                : examMode === 'n4mock'
                 ? locale === 'vi'
                   ? 'Đề Thi Thử JLPT N4 · 20 câu · 4 kỹ năng (Kính ngữ, Bị động, Sai khiến)'
                   : 'JLPT N4-Style Mock Exam · 20 Questions · 4 Sections'
@@ -468,8 +498,8 @@ export const CheckpointPage: React.FC = () => {
           >
             {isMockMode
               ? locale === 'vi'
-                ? `Bắt đầu ${examMode === 'n4mock' ? 'Đề N4' : examMode === 'mock20b' ? 'Đề N5 B' : 'Đề N5 A'} — 20 câu (30:00)`
-                : `Start ${examMode === 'n4mock' ? 'N4 Mock' : examMode === 'mock20b' ? 'N5 Set B' : 'N5 Set A'} — 20 Questions (30:00)`
+                ? `Bắt đầu ${examMode === 'n3mock' ? 'Đề N3' : examMode === 'n4mock' ? 'Đề N4' : examMode === 'mock20b' ? 'Đề N5 B' : 'Đề N5 A'} — 20 câu (30:00)`
+                : `Start ${examMode === 'n3mock' ? 'N3 Mock' : examMode === 'n4mock' ? 'N4 Mock' : examMode === 'mock20b' ? 'N5 Set B' : 'N5 Set A'} — 20 Questions (30:00)`
               : locale === 'vi'
               ? 'Bắt đầu làm bài (15:00)'
               : 'Start Timed Checkpoint (15:00)'}

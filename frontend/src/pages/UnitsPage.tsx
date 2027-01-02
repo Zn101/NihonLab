@@ -315,6 +315,62 @@ const LINEAR_N5_PATH = [
     type: 'MOCK_N4',
     audioVerified: true,
   },
+  {
+    id: 17,
+    code: 'N3 · U17',
+    title: { vi: 'Cầu nối N3: ために vs ように, ことになる & はずだ', en: 'N3 Bridge: ために vs ように, ことになる & はずだ' },
+    jp: 'ごうかくする ために・ことに なりました',
+    canDo: {
+      vi: 'Phân biệt mục đích chủ ý (ために) vs trạng thái (ように), quyết định (ことにする/なる) và suy đoán はずだ.',
+      en: 'Distinguish ために vs ように, personal/external decisions (ことにする/なる), and logical expectation はずだ.',
+    },
+    status: { vi: 'Cầu nối N3', en: 'N3 Bridge' },
+    locked: false,
+    type: 'UNIT',
+    audioVerified: true,
+  },
+  {
+    id: 18,
+    code: 'N3 · U18',
+    title: { vi: 'Cầu nối N3: おかげで vs せいで, うちに & わけではない', en: 'N3 Bridge: おかげで vs せいで, うちに & わけではない' },
+    jp: 'せんせいの おかげで・あたたかい うちに',
+    canDo: {
+      vi: 'Phân biệt nguyên nhân tích cực (おかげで) vs đổ lỗi (せいで), tranh thủ (うちに), mỗi lần (たびに) và phủ định khéo.',
+      en: 'Contrast positive cause (おかげで) vs blame (せいで), うちに (while), たびに (every time), and わけではない.',
+    },
+    status: { vi: 'Cầu nối N3', en: 'N3 Bridge' },
+    locked: false,
+    type: 'UNIT',
+    audioVerified: true,
+  },
+  {
+    id: 19,
+    code: 'N3 · U19',
+    title: { vi: 'Cầu nối N3: ばかり, っぱなし, がち & に対して', en: 'N3 Bridge: ばかり, っぱなし, がち & に対して' },
+    jp: 'ゲームして ばかり・つけっぱなし',
+    canDo: {
+      vi: 'Diễn đạt sắc thái N3 tự nhiên: suốt ngày chỉ (てばかり), để nguyên không tắt (っぱなし), hay bị (がち) và đối với (に対して).',
+      en: 'Express nuanced N3 patterns: doing nothing but (てばかり), leaving on (っぱなし), tendency (がち), and に対して.',
+    },
+    status: { vi: 'Cầu nối N3', en: 'N3 Bridge' },
+    locked: false,
+    type: 'UNIT',
+    audioVerified: true,
+  },
+  {
+    id: 105,
+    code: 'Mock N3',
+    title: { vi: 'Đề Thi Thử JLPT N3 Thực Chiến (20 câu · 30 phút · có dạng ★)', en: 'Full JLPT N3-Style Practice Mock Exam (20 Qs · 30 min · with ★)' },
+    jp: 'N3形式 模擬試験（20問）',
+    canDo: {
+      vi: 'Tổng hợp Cầu nối N3 (Units 17–19): 5 Kanji/Từ vựng N3, 5 Ngữ pháp N3 (gồm 3 câu ★), 5 Đọc hiểu, 5 Nghe hiểu.',
+      en: 'Covers N3 Bridge (Units 17–19): 5 N3 Vocab/Kanji, 5 N3 Grammar (with 3 ★ questions), 5 Reading, 5 Listening.',
+    },
+    status: { vi: 'Mở khóa', en: 'Unlocked' },
+    locked: false,
+    type: 'MOCK_N3',
+    audioVerified: true,
+  },
 ];
 
 const UNIT_1_DIALOGUE = [
@@ -382,7 +438,7 @@ export const UnitsPage: React.FC = () => {
           </thead>
           <tbody className="divide-y divide-[#E5E2D9]">
             {LINEAR_N5_PATH.map((item) => (
-              <tr key={item.id} className={item.type === 'CHECKPOINT' || item.type === 'MOCK' || item.type === 'MOCK_B' || item.type === 'MOCK_N4' ? 'bg-white' : ''}>
+              <tr key={item.id} className={item.type === 'CHECKPOINT' || item.type === 'MOCK' || item.type === 'MOCK_B' || item.type === 'MOCK_N4' || item.type === 'MOCK_N3' ? 'bg-white' : ''}>
                 <td className="py-4 pr-4 align-top font-semibold text-[#1C242B]">{item.code}</td>
                 <td className="py-4 pr-4 align-top space-y-1">
                   <div className="font-semibold text-[#1C242B]">
@@ -440,6 +496,8 @@ export const UnitsPage: React.FC = () => {
                             ? '/checkpoint?mode=mock20b'
                             : item.type === 'MOCK_N4'
                             ? '/checkpoint?mode=n4mock'
+                            : item.type === 'MOCK_N3'
+                            ? '/checkpoint?mode=n3mock'
                             : item.type === 'CHECKPOINT'
                             ? '/checkpoint'
                             : `/microlearning?unit=${item.id}`
@@ -466,6 +524,10 @@ export const UnitsPage: React.FC = () => {
                           ? locale === 'vi'
                             ? 'Thi thử N4 (20 câu) →'
                             : 'Take N4 Mock (20-Q) →'
+                          : item.type === 'MOCK_N3'
+                          ? locale === 'vi'
+                            ? 'Thi thử N3 (20 câu) →'
+                            : 'Take N3 Mock (20-Q) →'
                           : item.type === 'CHECKPOINT'
                           ? locale === 'vi'
                             ? 'Mở Checkpoint'
