@@ -4,11 +4,11 @@ import { useTranslation } from 'react-i18next';
 import { Locale, LocalizedText } from '../types/domain';
 import { speakJapanese } from '../utils/japaneseAudio';
 import { useLearningState } from '../context/LearningStateContext';
-import { TokyoCafeRush } from '../components/TokyoCafeRush';
-import { MiniGoGame } from '../components/MiniGoGame';
-import { MiniShogiGame } from '../components/MiniShogiGame';
-import { VerbConjugationDrill } from '../components/VerbConjugationDrill';
-import { MinimalPairEarTrainer } from '../components/MinimalPairEarTrainer';
+import { TokyoCafeRush } from '../components/games/TokyoCafeRush';
+import { MiniGoGame } from '../components/games/MiniGoGame';
+import { MiniShogiGame } from '../components/games/MiniShogiGame';
+import { VerbConjugationDrill } from '../components/games/VerbConjugationDrill';
+import { MinimalPairEarTrainer } from '../components/games/MinimalPairEarTrainer';
 
 type GameTab = 'verbs' | 'ear' | 'cafe' | 'listen' | 'match' | 'go' | 'shogi';
 

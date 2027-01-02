@@ -1,13 +1,4 @@
-import { LearningCard, LocalizedText } from '../types/domain';
-
-export interface UnitDeck {
-  unitNumber: number;
-  title: LocalizedText;
-  jpTitle: string;
-  canDo: LocalizedText;
-  allowRomajiBridge: boolean;
-  cards: LearningCard[];
-}
+import { UnitDeck } from '../../types/domain';
 
 export const UNITS_4_TO_10_DECKS: Record<number, UnitDeck> = {
   4: {

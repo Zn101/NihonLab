@@ -1,12 +1,15 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Locale } from '../types/domain';
-import { KANJI_CATEGORIES, KanjiCategory, KanjiItem, N5_KANJI_100 } from '../data/n5Kanji100';
-import { N4_KANJI_60 } from '../data/n4Kanji60';
-import { N3_KANJI_40 } from '../data/n3Kanji40';
-import { N5_GRAMMAR_PATTERNS, N5_PARTICLES } from '../data/n5GrammarSheet';
-import { KanjiWritingPad } from '../components/KanjiWritingPad';
+import { KanjiCategory, KanjiItem, Locale } from '../types/domain';
+import {
+  KANJI_CATEGORIES,
+  N5_KANJI_100,
+  N4_KANJI_60,
+  N3_KANJI_40,
+} from '../data/kanji';
+import { N5_GRAMMAR_PATTERNS, N5_PARTICLES } from '../data/grammar/n5GrammarSheet';
+import { KanjiWritingPad } from '../components/reference/KanjiWritingPad';
 import { speakJapanese } from '../utils/japaneseAudio';
 import { useLearningState } from '../context/LearningStateContext';
 

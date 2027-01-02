@@ -1,4 +1,4 @@
-import { LocalizedText } from '../types/domain';
+import { LocalizedText } from '../../types/domain';
 
 export interface KanaChar {
   hiragana: string;

@@ -1,4 +1,4 @@
-import { MockExamQuestion } from './n5MockExam20';
+import { MockExamQuestion } from '../../types/domain';
 
 export const N4_MOCK_EXAM_20: MockExamQuestion[] = [
   // ==================== SECTION 1: N4 VOCAB & KANJI (5) ====================

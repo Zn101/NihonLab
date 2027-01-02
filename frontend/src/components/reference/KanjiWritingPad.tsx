@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Locale } from '../types/domain';
+import { Locale } from '../../types/domain';
 
 interface Point {
   x: number;

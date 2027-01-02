@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { FuriganaText } from '../components/FuriganaText';
+import { FuriganaText } from '../components/common/FuriganaText';
 import { Locale } from '../types/domain';
 import { speakJapanese } from '../utils/japaneseAudio';
 import { useLearningState } from '../context/LearningStateContext';

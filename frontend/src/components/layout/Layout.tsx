@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useLearningState } from '../context/LearningStateContext';
+import { useLearningState } from '../../context/LearningStateContext';
 
 export const Layout: React.FC = () => {
   const { i18n } = useTranslation();

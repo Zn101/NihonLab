@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Locale, LocalizedText } from '../types/domain';
-import { speakJapanese } from '../utils/japaneseAudio';
-import { useLearningState } from '../context/LearningStateContext';
+import { Locale, LocalizedText } from '../../types/domain';
+import { speakJapanese } from '../../utils/japaneseAudio';
+import { useLearningState } from '../../context/LearningStateContext';
 
 type Stone = 0 | 1 | 2; // 0 = empty, 1 = Black, 2 = White
 type GoMode = 'puzzle' | 'freeplay';

@@ -1,4 +1,4 @@
-import { KanjiCategory, KanjiItem } from './n5Kanji100';
+import { KanjiCategory, KanjiItem } from '../../types/domain';
 
 type RawN4Tuple = [
   string,

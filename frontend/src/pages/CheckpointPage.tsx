@@ -5,10 +5,12 @@ import { Locale, LocalizedText } from '../types/domain';
 import { speakJapanese } from '../utils/japaneseAudio';
 import { useLearningState } from '../context/LearningStateContext';
 import { apiFetch } from '../api/client';
-import { N5_MOCK_EXAM_20 } from '../data/n5MockExam20';
-import { N5_MOCK_EXAM_SET_B } from '../data/n5MockExamSetB';
-import { N4_MOCK_EXAM_20 } from '../data/n4MockExam20';
-import { N3_MOCK_EXAM_20 } from '../data/n3MockExam20';
+import {
+  N5_MOCK_EXAM_20,
+  N5_MOCK_EXAM_SET_B,
+  N4_MOCK_EXAM_20,
+  N3_MOCK_EXAM_20,
+} from '../data/exams';
 
 type ExamMode = 'checkpoint1' | 'mock20' | 'mock20b' | 'n4mock' | 'n3mock';
 

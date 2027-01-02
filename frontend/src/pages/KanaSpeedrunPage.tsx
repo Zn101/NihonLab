@@ -7,7 +7,7 @@ import {
   ORTHOGRAPHIC_RULES,
   KANA_CHECK_QUESTIONS,
   KanaChar,
-} from '../data/kanaData';
+} from '../data/curriculum/kanaData';
 import { Locale } from '../types/domain';
 import { speakJapanese } from '../utils/japaneseAudio';
 import { useLearningState } from '../context/LearningStateContext';

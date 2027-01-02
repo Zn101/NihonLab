@@ -1,28 +1,4 @@
-import { LocalizedText } from '../types/domain';
-
-export type KanjiCategory =
-  | 'numbers_time'
-  | 'people_school'
-  | 'nature_place'
-  | 'direction_travel'
-  | 'actions_adj';
-
-export interface KanjiExample {
-  word: string;
-  reading: string;
-  meaning: LocalizedText;
-}
-
-export interface KanjiItem {
-  char: string;
-  category: KanjiCategory;
-  hanViet: string;
-  mnemonicEn: string;
-  meaning: LocalizedText;
-  onyomi: string;
-  kunyomi: string;
-  examples: [KanjiExample, KanjiExample];
-}
+import { KanjiCategory, KanjiItem, LocalizedText } from '../../types/domain';
 
 export const KANJI_CATEGORIES: { id: 'all' | KanjiCategory; label: LocalizedText }[] = [
   { id: 'all', label: { vi: 'Tất cả (100 chữ)', en: 'All (100 Kanji)' } },

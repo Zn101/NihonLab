@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Locale, LocalizedText } from '../types/domain';
-import { speakJapanese } from '../utils/japaneseAudio';
-import { useLearningState } from '../context/LearningStateContext';
+import { Locale, LocalizedText } from '../../types/domain';
+import { speakJapanese } from '../../utils/japaneseAudio';
+import { useLearningState } from '../../context/LearningStateContext';
 
 type Side = 'sente' | 'gote';
 type ShogiMode = 'puzzle' | 'freeplay';

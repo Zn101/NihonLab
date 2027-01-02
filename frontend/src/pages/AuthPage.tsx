@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { TurnstileWidget } from '../components/TurnstileWidget';
+import { TurnstileWidget } from '../components/common/TurnstileWidget';
 import { apiFetch } from '../api/client';
 import { Locale } from '../types/domain';
 import { useLearningState } from '../context/LearningStateContext';

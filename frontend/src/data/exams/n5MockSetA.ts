@@ -1,17 +1,4 @@
-import { LocalizedText } from '../types/domain';
-
-export interface MockExamQuestion {
-  id: number;
-  section: 'VOCAB_KANJI' | 'GRAMMAR' | 'READING' | 'LISTENING';
-  topicTag: string;
-  isStarOrder?: boolean;
-  readingPassage?: string;
-  questionText: LocalizedText;
-  mediaAudioUrl?: string;
-  options: Record<'A' | 'B' | 'C' | 'D', string>;
-  correctOption: 'A' | 'B' | 'C' | 'D';
-  explanations: Record<'A' | 'B' | 'C' | 'D', LocalizedText>;
-}
+import { MockExamQuestion } from '../../types/domain';
 
 export const N5_MOCK_EXAM_20: MockExamQuestion[] = [
   // ==================== SECTION 1: VOCAB & KANJI (5) ====================

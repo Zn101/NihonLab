@@ -1,8 +1,8 @@
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useLearningState } from '../context/LearningStateContext';
-import { Locale } from '../types/domain';
+import { useLearningState } from '../../context/LearningStateContext';
+import { Locale } from '../../types/domain';
 
 interface StampDef {
   id: string;

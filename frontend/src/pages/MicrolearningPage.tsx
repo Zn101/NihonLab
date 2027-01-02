@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { UNIT_DECKS } from '../data/unit2And3Cards';
+import { UNIT_DECKS } from '../data/curriculum';
 import { Locale } from '../types/domain';
 import { useLearningState } from '../context/LearningStateContext';
 import { speakJapanese } from '../utils/japaneseAudio';

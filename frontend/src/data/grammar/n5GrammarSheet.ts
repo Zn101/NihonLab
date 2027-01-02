@@ -1,21 +1,4 @@
-import { LocalizedText } from '../types/domain';
-
-export interface ParticleRow {
-  particle: string;
-  reading: string;
-  role: LocalizedText;
-  exampleJp: string;
-  exampleMeaning: LocalizedText;
-  pitfall: LocalizedText;
-}
-
-export interface GrammarPatternRow {
-  unit: number;
-  pattern: string;
-  meaning: LocalizedText;
-  exampleJp: string;
-  exampleMeaning: LocalizedText;
-}
+import { GrammarPatternRow, ParticleRow } from '../../types/domain';
 
 export const N5_PARTICLES: ParticleRow[] = [
   {

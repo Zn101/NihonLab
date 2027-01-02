@@ -1,4 +1,4 @@
-import { UnitDeck } from './n5CurriculumUnits4To10';
+import { UnitDeck } from '../../types/domain';
 
 export const N3_BRIDGE_UNITS_17_TO_19: Record<number, UnitDeck> = {
   17: {

@@ -1,4 +1,4 @@
-import { LearningCard } from '../types/domain';
+import { LearningCard } from '../../types/domain';
 
 /**
  * SRS v1.3: Unit 1 Active Production 5-Card Session.

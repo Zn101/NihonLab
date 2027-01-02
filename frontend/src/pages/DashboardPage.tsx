@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { FuriganaText } from '../components/FuriganaText';
-import { HankoStampBook } from '../components/HankoStampBook';
+import { FuriganaText } from '../components/common/FuriganaText';
+import { HankoStampBook } from '../components/common/HankoStampBook';
 import { Locale } from '../types/domain';
 import { useLearningState } from '../context/LearningStateContext';
 import { speakJapanese } from '../utils/japaneseAudio';
