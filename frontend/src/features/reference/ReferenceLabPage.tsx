@@ -23,6 +23,7 @@ export const ReferenceLabPage: React.FC = () => {
 
   const [tab, setTab] = useState<LabTab>('kanji');
   const [kanjiLevel, setKanjiLevel] = useState<KanjiLevel>('n5');
+  const [grammarLevel, setGrammarLevel] = useState<'all' | 'n5' | 'n4' | 'n3'>('all');
   const [category, setCategory] = useState<'all' | KanjiCategory>('all');
   const [query, setQuery] = useState('');
   const [selectedKanji, setSelectedKanji] = useState<KanjiItem>(N5_KANJI_100[0]);
@@ -173,7 +174,7 @@ export const ReferenceLabPage: React.FC = () => {
               : 'border-transparent text-[#5A6570] hover:text-[#1C242B]'
           }`}
         >
-          {locale === 'vi' ? 'Bảng Trợ Từ & Ngữ Pháp N5' : 'N5 Particles & Grammar Sheet'}
+          {locale === 'vi' ? 'Bảng Trợ Từ & Ngữ Pháp N5–N3' : 'N5–N3 Particles & Grammar Sheet'}
         </button>
       </div>
 
@@ -233,20 +234,28 @@ export const ReferenceLabPage: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap gap-1.5 text-xs">
-              {KANJI_CATEGORIES.map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setCategory(cat.id)}
-                  className={`px-2.5 py-1 border font-medium cursor-pointer ${
-                    category === cat.id
-                      ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]'
-                      : 'bg-white text-[#5A6570] border-[#D8D4C9] hover:text-[#1C242B]'
-                  }`}
-                >
-                  {cat.label[locale]}
-                </button>
-              ))}
+              {KANJI_CATEGORIES.map((cat) => {
+                const count =
+                  cat.id === 'all'
+                    ? activeKanjiSet.length
+                    : activeKanjiSet.filter((k) => k.category === cat.id).length;
+                if (cat.id !== 'all' && count === 0) return null;
+                const baseLabel = cat.label[locale].replace(/\s*\(\d+.*?\)/, '');
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setCategory(cat.id)}
+                    className={`px-2.5 py-1 border font-medium cursor-pointer ${
+                      category === cat.id
+                        ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]'
+                        : 'bg-white text-[#5A6570] border-[#D8D4C9] hover:text-[#1C242B]'
+                    }`}
+                  >
+                    {baseLabel} ({count})
+                  </button>
+                );
+              })}
             </div>
 
             <div className="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-8 gap-1.5">
@@ -532,11 +541,29 @@ export const ReferenceLabPage: React.FC = () => {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-serif-jp text-2xl font-bold text-[#1C242B]">
-              {locale === 'vi'
-                ? '18 Mẫu ngữ pháp trọng tâm (Units 1–10)'
-                : '18 Essential N5 Grammar Patterns (Units 1–10)'}
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="font-serif-jp text-2xl font-bold text-[#1C242B]">
+                {locale === 'vi'
+                  ? '30 Mẫu ngữ pháp trọng tâm (Units 1–19 · N5 → N3)'
+                  : '30 Core Grammar Patterns (Units 1–19 · N5 → N3)'}
+              </h2>
+              <div className="flex items-center gap-1.5 text-xs">
+                {(['all', 'n5', 'n4', 'n3'] as const).map((lvl) => (
+                  <button
+                    key={lvl}
+                    type="button"
+                    onClick={() => setGrammarLevel(lvl)}
+                    className={`px-2.5 py-1 border font-bold uppercase cursor-pointer ${
+                      grammarLevel === lvl
+                        ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]'
+                        : 'bg-white text-[#5A6570] border-[#D8D4C9]'
+                    }`}
+                  >
+                    {lvl === 'all' ? (locale === 'vi' ? 'Tất cả' : 'All') : lvl}
+                  </button>
+                ))}
+              </div>
+            </div>
             <div className="overflow-x-auto border-t border-[#1C242B]">
               <table className="w-full text-left text-sm border-collapse">
                 <thead>
@@ -554,7 +581,10 @@ export const ReferenceLabPage: React.FC = () => {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E5E2D9]">
-                  {N5_GRAMMAR_PATTERNS.map((g) => (
+                  {N5_GRAMMAR_PATTERNS.filter((g) => {
+                    const rowLvl = g.level ?? 'n5';
+                    return grammarLevel === 'all' || rowLvl === grammarLevel;
+                  }).map((g) => (
                     <tr key={g.pattern} className="hover:bg-white/70">
                       <td className="py-3.5 pr-4 align-top font-semibold text-[#1E3A5F]">
                         U{g.unit}

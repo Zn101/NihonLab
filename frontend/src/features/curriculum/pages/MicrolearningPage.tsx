@@ -263,9 +263,20 @@ export const MicrolearningPage: React.FC = () => {
         </dl>
 
         <div className="flex flex-wrap items-center gap-4 pt-2">
+          {UNIT_DECKS[activeDeck.unitNumber + 1] && (
+            <button
+              type="button"
+              onClick={() => setSearchParams({ unit: String(activeDeck.unitNumber + 1) })}
+              className="px-5 py-2.5 bg-[#1E3A5F] text-white text-sm font-semibold hover:bg-[#162C49] cursor-pointer"
+            >
+              {locale === 'vi'
+                ? `Học tiếp Unit ${activeDeck.unitNumber + 1} →`
+                : `Continue to Unit ${activeDeck.unitNumber + 1} →`}
+            </button>
+          )}
           <button
             onClick={restart}
-            className="px-5 py-2.5 bg-[#1E3A5F] text-white text-sm font-semibold hover:bg-[#162C49] cursor-pointer"
+            className="px-5 py-2.5 border border-[#1C242B] bg-white text-[#1C242B] text-sm font-semibold hover:bg-[#F7F6F2] cursor-pointer"
           >
             {t('micro.restart')}
           </button>
@@ -298,32 +309,60 @@ export const MicrolearningPage: React.FC = () => {
     <div className="max-w-2xl mx-auto space-y-4">
       <div className="space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
             <Link
               to="/units"
-              className="text-[#5A6570] hover:text-[#1C242B] underline underline-offset-4 mr-1"
+              className="text-[#5A6570] hover:text-[#1C242B] underline underline-offset-4"
             >
-              ← {locale === 'vi' ? 'Lộ trình N5' : 'N5 Path'}
+              ← {locale === 'vi' ? 'Lộ trình' : 'Path'}
             </Link>
-            <span className="text-[#CFCAC0] mr-1">|</span>
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19].map((u) => (
-              <button
-                key={u}
-                type="button"
-                onClick={() => setSearchParams({ unit: String(u) })}
-                className={`px-2 py-0.5 border font-semibold cursor-pointer ${
-                  activeDeck.unitNumber === u
-                    ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]'
-                    : u >= 17
-                    ? 'bg-[#EFF5F1] text-[#3D6B52] border-[#B8D2C2] hover:border-[#3D6B52]'
-                    : u >= 11
-                    ? 'bg-[#FDF1EF] text-[#C83E2B] border-[#E7C6C0] hover:border-[#C83E2B]'
-                    : 'bg-white text-[#5A6570] border-[#D8D4C9] hover:text-[#1C242B]'
-                }`}
-              >
-                {u >= 17 ? `N3·${u}` : u >= 11 ? `N4·${u}` : `U${u}`}
-              </button>
-            ))}
+            <span className="text-[#CFCAC0]">|</span>
+            <button
+              type="button"
+              disabled={!UNIT_DECKS[activeDeck.unitNumber - 1]}
+              onClick={() => setSearchParams({ unit: String(activeDeck.unitNumber - 1) })}
+              aria-label={locale === 'vi' ? 'Bài trước' : 'Previous unit'}
+              className="px-2 py-1 border border-[#D8D4C9] bg-white text-[#1C242B] disabled:opacity-40 cursor-pointer"
+            >
+              ‹
+            </button>
+            <select
+              aria-label={locale === 'vi' ? 'Chọn bài học' : 'Select unit'}
+              value={activeDeck.unitNumber}
+              onChange={(e) => setSearchParams({ unit: e.target.value })}
+              className="px-2.5 py-1 border border-[#1C242B] bg-white font-semibold text-[#1C242B] cursor-pointer"
+            >
+              <optgroup label="JLPT N5 (Units 1–10)">
+                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((u) => (
+                  <option key={u} value={u}>
+                    {UNIT_DECKS[u].title[locale]}
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="JLPT N4 Core (Units 11–16)">
+                {[11, 12, 13, 14, 15, 16].map((u) => (
+                  <option key={u} value={u}>
+                    {UNIT_DECKS[u].title[locale]}
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="JLPT N3 Bridge (Units 17–19)">
+                {[17, 18, 19].map((u) => (
+                  <option key={u} value={u}>
+                    {UNIT_DECKS[u].title[locale]}
+                  </option>
+                ))}
+              </optgroup>
+            </select>
+            <button
+              type="button"
+              disabled={!UNIT_DECKS[activeDeck.unitNumber + 1]}
+              onClick={() => setSearchParams({ unit: String(activeDeck.unitNumber + 1) })}
+              aria-label={locale === 'vi' ? 'Bài tiếp theo' : 'Next unit'}
+              className="px-2 py-1 border border-[#D8D4C9] bg-white text-[#1C242B] disabled:opacity-40 cursor-pointer"
+            >
+              ›
+            </button>
           </div>
           <span className="text-sm font-semibold text-[#1C242B]">
             {index + 1} / {total}
@@ -605,6 +644,8 @@ export const MicrolearningPage: React.FC = () => {
 
           {isAnswered && (
             <div
+              role="status"
+              aria-live="polite"
               className={`px-4 py-3 text-sm border-l-2 ${
                 submittedResult === 'correct'
                   ? 'border-[#3D6B52] bg-[#EFF5F1] text-[#244332]'

@@ -48,10 +48,22 @@ interface SubmitResult {
 
 interface AttemptHistoryRow {
   id: number;
+  examLabel?: string;
   overallPercent: number;
   minSectionAchievedPercent: number;
   passed: boolean;
   submittedAt: string;
+}
+
+const LOCAL_HISTORY_KEY = 'ng_mock_history';
+
+function readLocalHistory(): AttemptHistoryRow[] {
+  try {
+    const raw = localStorage.getItem(LOCAL_HISTORY_KEY);
+    return raw ? (JSON.parse(raw) as AttemptHistoryRow[]) : [];
+  } catch {
+    return [];
+  }
 }
 
 const SECTION_LABELS: Record<string, LocalizedText> = {
@@ -120,7 +132,7 @@ export const CheckpointPage: React.FC = () => {
   const [questionSetId, setQuestionSetId] = useState<number>(1);
   const [questions, setQuestions] = useState<CheckpointQuestion[]>(FALLBACK_QUESTIONS);
   const [dbBacked, setDbBacked] = useState(false);
-  const [history, setHistory] = useState<AttemptHistoryRow[]>([]);
+  const [history, setHistory] = useState<AttemptHistoryRow[]>(() => readLocalHistory());
 
   const [started, setStarted] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(
@@ -169,6 +181,31 @@ export const CheckpointPage: React.FC = () => {
     loadHistory();
   }, [authUser]);
 
+  const saveLocalHistoryEntry = (
+    overallPercent: number,
+    minSectionAchievedPercent: number,
+    passed: boolean
+  ) => {
+    const labelMap: Record<ExamMode, string> = {
+      checkpoint1: 'Checkpoint 1',
+      mock20: 'N5 Mock A',
+      mock20b: 'N5 Mock B',
+      n4mock: 'N4 Mock',
+      n3mock: 'N3 Mock',
+    };
+    const nextRow: AttemptHistoryRow = {
+      id: Date.now(),
+      examLabel: labelMap[examMode],
+      overallPercent,
+      minSectionAchievedPercent,
+      passed,
+      submittedAt: new Date().toISOString(),
+    };
+    const updated = [nextRow, ...readLocalHistory()].slice(0, 15);
+    localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(updated));
+    setHistory(updated);
+  };
+
   useEffect(() => {
     if (!started || result) return;
     const timer = window.setInterval(() => {
@@ -176,6 +213,12 @@ export const CheckpointPage: React.FC = () => {
     }, 1000);
     return () => window.clearInterval(timer);
   }, [started, result]);
+
+  useEffect(() => {
+    if (started && !result && !submitting && secondsLeft === 0) {
+      handleSubmit();
+    }
+  }, [secondsLeft, started, result, submitting]);
 
   const handleStart = async () => {
     setResult(null);
@@ -280,6 +323,7 @@ export const CheckpointPage: React.FC = () => {
           weakTopicTags: details.filter((d) => !d.isCorrect).map((d) => d.section),
           details,
         });
+        saveLocalHistoryEntry(overallPercent, minSection, passed);
         completeStudyActivity();
         if (passed) markCheckpoint1Passed();
         return;
@@ -337,6 +381,7 @@ export const CheckpointPage: React.FC = () => {
         weakTopicTags: details.filter((d) => !d.isCorrect).map((d) => d.section),
         details,
       });
+      saveLocalHistoryEntry(overallPercent, minSection, overallPercent >= 80 && minSection >= 60);
       completeStudyActivity();
     } finally {
       setSubmitting(false);
@@ -584,13 +629,58 @@ export const CheckpointPage: React.FC = () => {
             </section>
           )}
 
+          {/* Question Jump Navigator + Progress Bar */}
+          {!result && questions.length > 4 && (
+            <nav
+              aria-label={locale === 'vi' ? 'Chuyển nhanh câu hỏi' : 'Question navigator'}
+              className="sticky top-16 z-10 bg-[#F7F6F2]/95 backdrop-blur-sm border border-[#D8D4C9] px-4 py-3 space-y-2"
+            >
+              <div className="flex items-center justify-between text-xs text-[#5A6570]">
+                <span className="font-semibold text-[#1C242B]">
+                  {locale === 'vi' ? 'Đã chọn:' : 'Answered:'}{' '}
+                  {Object.keys(answers).length} / {questions.length}
+                </span>
+                <span className="font-mono">
+                  {secondsLeft <= 120 && (
+                    <span className="text-[#C83E2B] font-bold mr-2">
+                      {locale === 'vi' ? 'Sắp hết giờ!' : 'Low time!'}
+                    </span>
+                  )}
+                  {formatTimer(secondsLeft)}
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {questions.map((q, idx) => {
+                  const answered = !!answers[q.id];
+                  return (
+                    <a
+                      key={q.id}
+                      href={`#exam-q-${q.id}`}
+                      className={`w-7 h-7 flex items-center justify-center border text-xs font-mono font-semibold ${
+                        answered
+                          ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]'
+                          : 'bg-white text-[#5A6570] border-[#CFCAC0] hover:border-[#1E3A5F]'
+                      }`}
+                    >
+                      {idx + 1}
+                    </a>
+                  );
+                })}
+              </div>
+            </nav>
+          )}
+
           {questions.map((q, qIdx) => {
             const chosen = answers[q.id];
             const detail = result?.details.find((d) => d.questionId === q.id);
             const expKey = detail?.chosenOption ?? detail?.correctOption ?? 'A';
             const expObj = detail?.optionExplanations?.[expKey];
             return (
-              <div key={q.id} className="bg-white border border-[#D8D4C9] p-5 space-y-3.5">
+              <div
+                id={`exam-q-${q.id}`}
+                key={q.id}
+                className="scroll-mt-36 bg-white border border-[#D8D4C9] p-5 space-y-3.5"
+              >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5A6570]">
                   <span className="font-semibold text-[#1E3A5F]">
                     {locale === 'vi' ? `Câu ${qIdx + 1}` : `Q${qIdx + 1}`} ·{' '}

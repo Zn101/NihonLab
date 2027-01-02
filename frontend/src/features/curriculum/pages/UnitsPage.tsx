@@ -393,9 +393,17 @@ export const UnitsPage: React.FC = () => {
   const locale: Locale = i18n.language === 'en' ? 'en' : 'vi';
   const { kanaCheckPassed, completedUnits, checkpoint1Passed } = useLearningState();
 
+  const [levelTab, setLevelTab] = useState<'all' | 'n5' | 'n4' | 'n3'>('all');
   const [openUnit1Lesson, setOpenUnit1Lesson] = useState(false);
   const [showTranslation, setShowTranslation] = useState(true);
   const [shadowingDone, setShadowingDone] = useState(false);
+
+  const visibleItems = LINEAR_N5_PATH.filter((item) => {
+    if (levelTab === 'all') return true;
+    if (levelTab === 'n5') return item.id <= 10 || item.id === 100 || item.id === 101 || item.id === 102 || item.id === 103;
+    if (levelTab === 'n4') return (item.id >= 11 && item.id <= 16) || item.id === 104;
+    return (item.id >= 17 && item.id <= 19) || item.id === 105;
+  });
 
   return (
     <div className="space-y-8">
@@ -419,7 +427,95 @@ export const UnitsPage: React.FC = () => {
         </Link>
       </div>
 
-      <div className="overflow-x-auto">
+      {/* Level Filter Tabs (Kana/N5 · N4 · N3) */}
+      <div
+        role="tablist"
+        aria-label={locale === 'vi' ? 'Lọc theo trình độ JLPT' : 'Filter by JLPT level'}
+        className="flex flex-wrap items-center gap-6 border-b border-[#D8D4C9] text-sm"
+      >
+        {(
+          [
+            { id: 'all', label: { vi: 'Tất cả (Kana → N3)', en: 'All (Kana → N3)' } },
+            { id: 'n5', label: { vi: 'Unit 0 Kana & JLPT N5', en: 'Kana & JLPT N5' } },
+            { id: 'n4', label: { vi: 'Cầu nối JLPT N4 (U11–U16)', en: 'JLPT N4 Core (U11–U16)' } },
+            { id: 'n3', label: { vi: 'Cầu nối JLPT N3 (U17–U19)', en: 'JLPT N3 Bridge (U17–U19)' } },
+          ] as const
+        ).map((t) => (
+          <button
+            key={t.id}
+            role="tab"
+            type="button"
+            aria-selected={levelTab === t.id}
+            onClick={() => setLevelTab(t.id)}
+            className={`pb-3 -mb-[1px] border-b-2 cursor-pointer ${
+              levelTab === t.id
+                ? 'border-[#1E3A5F] text-[#1C242B] font-bold'
+                : 'border-transparent text-[#5A6570] hover:text-[#1C242B]'
+            }`}
+          >
+            {t.label[locale]}
+          </button>
+        ))}
+      </div>
+
+      {/* Mobile Stacked Cards (< md) */}
+      <div className="md:hidden space-y-3">
+        {visibleItems.map((item) => {
+          const href =
+            item.id === 0 || item.id === 100
+              ? '/kana'
+              : item.type === 'MOCK'
+              ? '/checkpoint?mode=mock20'
+              : item.type === 'MOCK_B'
+              ? '/checkpoint?mode=mock20b'
+              : item.type === 'MOCK_N4'
+              ? '/checkpoint?mode=n4mock'
+              : item.type === 'MOCK_N3'
+              ? '/checkpoint?mode=n3mock'
+              : item.type === 'CHECKPOINT'
+              ? '/checkpoint'
+              : `/microlearning?unit=${item.id}`;
+          return (
+            <div key={item.id} className="bg-white border border-[#D8D4C9] p-4 space-y-2">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="font-bold text-[#1E3A5F]">{item.code}</span>
+                <span className="text-[#3D6B52] font-medium">
+                  {item.type === 'UNIT' && completedUnits.includes(item.id)
+                    ? locale === 'vi'
+                      ? 'Hoàn thành ✓'
+                      : 'Completed ✓'
+                    : item.status[locale]}
+                </span>
+              </div>
+              <div className="font-semibold text-sm text-[#1C242B]">
+                {item.title[locale]}{' '}
+                <span className="font-jp font-normal text-[#5A6570]">{item.jp}</span>
+              </div>
+              <p className="text-xs text-[#5A6570]">{item.canDo[locale]}</p>
+              <div className="pt-1 flex items-center justify-between">
+                <Link
+                  to={href}
+                  className="text-xs font-semibold text-[#1E3A5F] underline underline-offset-4 hover:text-[#C83E2B]"
+                >
+                  {locale === 'vi' ? 'Mở bài này →' : 'Open →'}
+                </Link>
+                {item.id === 1 && (
+                  <button
+                    type="button"
+                    onClick={() => setOpenUnit1Lesson((v) => !v)}
+                    className="text-xs text-[#5A6570] underline underline-offset-4 cursor-pointer"
+                  >
+                    {locale === 'vi' ? 'Hội thoại' : 'Dialogue'}
+                  </button>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Desktop Editorial Table (>= md) */}
+      <div className="hidden md:block overflow-x-auto">
         <table className="w-full text-left text-sm border-collapse">
           <thead>
             <tr className="border-b border-[#1C242B] text-[#5A6570]">
@@ -437,7 +533,7 @@ export const UnitsPage: React.FC = () => {
             </tr>
           </thead>
           <tbody className="divide-y divide-[#E5E2D9]">
-            {LINEAR_N5_PATH.map((item) => (
+            {visibleItems.map((item) => (
               <tr key={item.id} className={item.type === 'CHECKPOINT' || item.type === 'MOCK' || item.type === 'MOCK_B' || item.type === 'MOCK_N4' || item.type === 'MOCK_N3' ? 'bg-white' : ''}>
                 <td className="py-4 pr-4 align-top font-semibold text-[#1C242B]">{item.code}</td>
                 <td className="py-4 pr-4 align-top space-y-1">
