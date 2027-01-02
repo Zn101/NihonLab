@@ -16,6 +16,13 @@ import com.nihongogo.common.DomainEnums.*;
 import com.nihongogo.content.UnitEntity;
 import com.nihongogo.content.UnitRepository;
 import com.nihongogo.microlearning.UserCardReviewLogRepository;
+import com.nihongogo.security.audit.SecurityAuditEventType;
+import com.nihongogo.security.audit.SecurityAuditLogEntity;
+import com.nihongogo.security.audit.SecurityAuditLogRepository;
+import com.nihongogo.security.audit.SecurityAuditService;
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.security.core.Authentication;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
@@ -41,6 +48,8 @@ public class AdminController {
     private final AiGenerationLogRepository aiLogRepository;
     private final UserRepository userRepository;
     private final UserCardReviewLogRepository reviewLogRepository;
+    private final SecurityAuditService auditService;
+    private final SecurityAuditLogRepository auditLogRepository;
     private final ObjectMapper objectMapper;
 
     public AdminController(
@@ -51,6 +60,8 @@ public class AdminController {
             AiGenerationLogRepository aiLogRepository,
             UserRepository userRepository,
             UserCardReviewLogRepository reviewLogRepository,
+            SecurityAuditService auditService,
+            SecurityAuditLogRepository auditLogRepository,
             ObjectMapper objectMapper
     ) {
         this.llmClient = llmClient;
@@ -60,6 +71,8 @@ public class AdminController {
         this.aiLogRepository = aiLogRepository;
         this.userRepository = userRepository;
         this.reviewLogRepository = reviewLogRepository;
+        this.auditService = auditService;
+        this.auditLogRepository = auditLogRepository;
         this.objectMapper = objectMapper;
     }
 
@@ -171,7 +184,8 @@ public class AdminController {
     @Transactional
     public ApiResponse<Map<String, Object>> approveQuestion(
             Authentication authentication,
-            @PathVariable Long questionId
+            @PathVariable Long questionId,
+            HttpServletRequest request
     ) {
         User admin = userRepository.findByEmail(authentication.getName())
                 .orElseThrow(() -> new SecurityException("Admin not found"));
@@ -180,17 +194,54 @@ public class AdminController {
         q.setReviewStatus(ReviewStatus.PUBLISHED);
         q.setApprovedBy(admin.getId());
         questionRepository.save(q);
+        auditService.record(
+                SecurityAuditEventType.ADMIN_QUESTION_APPROVED,
+                admin.getEmail(),
+                admin.getId(),
+                request.getRemoteAddr(),
+                "/api/admin/questions/" + questionId + "/approve",
+                "Published question " + questionId
+        );
         return ApiResponse.ok(Map.of("questionId", questionId, "reviewStatus", "PUBLISHED"));
     }
 
     @PostMapping("/questions/{questionId}/reject")
     @Transactional
-    public ApiResponse<Map<String, Object>> rejectQuestion(@PathVariable Long questionId) {
+    public ApiResponse<Map<String, Object>> rejectQuestion(
+            Authentication authentication,
+            @PathVariable Long questionId,
+            HttpServletRequest request
+    ) {
         QuestionEntity q = questionRepository.findById(questionId)
                 .orElseThrow(() -> new IllegalArgumentException("Question not found: " + questionId));
         q.setReviewStatus(ReviewStatus.REJECTED);
         questionRepository.save(q);
+        auditService.record(
+                SecurityAuditEventType.ADMIN_QUESTION_REJECTED,
+                authentication != null ? authentication.getName() : "admin",
+                null,
+                request.getRemoteAddr(),
+                "/api/admin/questions/" + questionId + "/reject",
+                "Rejected question " + questionId
+        );
         return ApiResponse.ok(Map.of("questionId", questionId, "reviewStatus", "REJECTED"));
+    }
+
+    @GetMapping("/audit-logs")
+    public ApiResponse<Map<String, Object>> listAuditLogs(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "25") int size
+    ) {
+        int clampedSize = Math.min(Math.max(size, 1), 100);
+        Page<SecurityAuditLogEntity> result =
+                auditLogRepository.findAllByOrderByCreatedAtDesc(PageRequest.of(Math.max(page, 0), clampedSize));
+        return ApiResponse.ok(Map.of(
+                "page", result.getNumber(),
+                "size", result.getSize(),
+                "totalElements", result.getTotalElements(),
+                "totalPages", result.getTotalPages(),
+                "items", result.getContent()
+        ));
     }
 
     @GetMapping("/pilot-metrics")

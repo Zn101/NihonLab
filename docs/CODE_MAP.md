@@ -30,7 +30,8 @@
 | Login / Register & Cloudflare Turnstile widget | `frontend/src/features/auth/AuthPage.tsx` | `AuthPage` + `components/TurnstileWidget.tsx` |
 | Admin AI generation queue & pilot metrics | `frontend/src/features/admin/AdminPortalPage.tsx` | `AdminPortalPage` |
 | Backend auth, JWT, BCrypt, RBAC, CORS | `backend/.../config/SecurityConfig.java`, `auth/*` | `AuthService`, `JwtService`, `JwtAuthFilter` |
-| Backend global error responses | `backend/.../common/GlobalExceptionHandler.java` | `handleBadRequest`, `handleValidation`, `handleGeneric` |
+| Backend global error responses & SLF4J logging | `backend/.../common/GlobalExceptionHandler.java` | `handleBadRequest`, `handleValidation`, `handleForbidden`, `handleGeneric` (safe ref ID) |
+| Backend security audit logs (`V2`) | `backend/.../security/audit/*` | `SecurityAuditService.record`, `SecurityAuditEventType`, `SecurityAuditLogRepository` |
 | Backend LLM adapters (`mock` / `ollama`) & JSON Schema check | `backend/.../ai/*` | `LlmClient`, `MockLlmClient`, `OllamaLlmClient`, `JsonSchemaValidatorService` |
 | Backend DB schema & seeded demo data | `backend/src/main/resources/db/migration/V1__init_schema.sql` | `content/ContentSeeder.java` |
 
@@ -95,6 +96,7 @@
 | `GET /api/admin/review-queue` | `admin/AdminController.listPendingReviewQuestions` | *(to extract → Service)* | `QuestionRepository` (`questions`) | `ADMIN_TEACHER` |
 | `POST /api/admin/questions/{id}/approve` | `admin/AdminController.approveQuestion` | *(to extract → Service)* | `QuestionRepository` (`questions`) | `ADMIN_TEACHER` |
 | `POST /api/admin/questions/{id}/reject` | `admin/AdminController.rejectQuestion` | *(to extract → Service)* | `QuestionRepository` (`questions`) | `ADMIN_TEACHER` |
+| `GET /api/admin/audit-logs` | `admin/AdminController.listAuditLogs` | `SecurityAuditService` | `SecurityAuditLogRepository` (`security_audit_logs`) | `ADMIN_TEACHER` |
 | `GET /api/admin/pilot-metrics` | `admin/AdminController.getProductSuccessMetrics` | *(to extract → Service)* | `UserRepository`, `UserCardReviewLogRepository`, `AiGenerationLogRepository` | `ADMIN_TEACHER` |
 
 ---
@@ -105,8 +107,9 @@
 |---|---|---|
 | Frontend build & `@/` alias | `frontend/vite.config.ts`, `frontend/tsconfig.json` | Base path (`/NihonLab/` on Pages, `/` locally) + `@/*` alias |
 | Frontend entry & PWA | `frontend/index.html`, `frontend/public/manifest.webmanifest`, `frontend/public/robots.txt` | Fonts, PWA icon/manifest, anti-AI crawler rules |
+| Environment template | `.env.example` | Documents all DB, JWT, CORS, LLM, CAPTCHA, Redis & Vite vars |
 | Backend config & MySQL | `backend/src/main/resources/application.yml`, `docker-compose.yml` | Port `8080` API, MySQL 8.0 on host port `3307` |
-| DB schema & AI schema | `backend/src/main/resources/db/migration/V1__init_schema.sql`, `schemas/generated-question.schema.json` | Flyway tables & Draft 2020-12 question validator |
-| Backend tests | `backend/src/test/java/com/nihongogo/` | `JsonSchemaValidatorServiceTest`, `StreakServiceTest` |
+| DB schema & AI schema | `backend/src/main/resources/db/migration/V1__init_schema.sql`, `V2__security_audit_logs.sql`, `schemas/generated-question.schema.json` | Flyway tables (`V1` core + `V2` audit logs) & Draft 2020-12 question validator |
+| Backend tests | `backend/src/test/java/com/nihongogo/` | `JsonSchemaValidatorServiceTest`, `StreakServiceTest`, `JwtServiceTest` |
 | CI & Pages deploy | `.github/workflows/ci.yml`, `.github/workflows/deploy-pages.yml` | Automated frontend build, backend `./mvnw test`, static Pages deploy |
 | Living specs | `docs/ENGINEERING_SPEC.md`, `docs/IMPLEMENTATION_PLAN.md` | SRS v1.3 engineering contract & milestone tracker |
