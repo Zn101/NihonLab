@@ -56,9 +56,13 @@ public class SecurityConfig {
                         ))
                 )
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/register", "/api/auth/login", "/api/health").permitAll()
-                        .requestMatchers("/api/v1/auth/register", "/api/v1/auth/login", "/api/v1/health").permitAll()
-                        .requestMatchers("/api/admin/**", "/api/v1/admin/**").hasRole("ADMIN_TEACHER")
+                        .requestMatchers(
+                                "/api/auth/register", "/api/auth/login", "/api/health",
+                                "/api/v1/auth/register", "/api/v1/auth/login", "/api/v1/health",
+                                "/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**",
+                                "/actuator/health", "/actuator/info"
+                        ).permitAll()
+                        .requestMatchers("/api/admin/**", "/api/v1/admin/**", "/actuator/**").hasRole("ADMIN_TEACHER")
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(rateLimitFilter, UsernamePasswordAuthenticationFilter.class)

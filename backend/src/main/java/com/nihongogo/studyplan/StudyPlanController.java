@@ -23,7 +23,7 @@ import java.util.Map;
  * FR-14, FR-15 / UC-11: Study Plan & Progress Dashboard backed by MySQL.
  */
 @RestController
-@RequestMapping("/api/study-plan")
+@RequestMapping({"/api/v1/study-plan", "/api/study-plan"})
 public class StudyPlanController {
 
     private static final int STARTER_COURSE_HOURS = 30;

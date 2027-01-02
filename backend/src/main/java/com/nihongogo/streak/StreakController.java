@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/streak")
+@RequestMapping({"/api/v1/streak", "/api/streak"})
 public class StreakController {
 
     private final StreakService streakService;

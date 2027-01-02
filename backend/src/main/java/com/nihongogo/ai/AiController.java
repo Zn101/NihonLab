@@ -10,7 +10,7 @@ import java.util.Map;
  * and graceful fallback to admin-approved static explanation (NFR-06, NFR-09).
  */
 @RestController
-@RequestMapping("/api/ai")
+@RequestMapping({"/api/v1/ai", "/api/ai"})
 public class AiController {
 
     private final LlmClient llmClient;

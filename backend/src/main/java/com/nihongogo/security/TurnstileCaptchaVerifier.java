@@ -1,23 +1,30 @@
 package com.nihongogo.security;
 
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import io.github.resilience4j.retry.annotation.Retry;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.MediaType;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestClient;
 
+import java.time.Duration;
 import java.util.Map;
 
 /**
- * Verifies Cloudflare Turnstile tokens server-side against challenges.cloudflare.com/turnstile/v0/siteverify.
- * Enable via env vars: CAPTCHA_PROVIDER=turnstile and TURNSTILE_SECRET_KEY=<secret>.
+ * Verifies Cloudflare Turnstile tokens server-side with strict HTTP timeouts
+ * and Resilience4j circuit breaker + retry protection.
  */
 @Component
 @ConditionalOnProperty(name = "app.captcha.provider", havingValue = "turnstile")
 public class TurnstileCaptchaVerifier implements CaptchaVerifier {
 
+    private static final Logger log = LoggerFactory.getLogger(TurnstileCaptchaVerifier.class);
     private static final String VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
     private final RestClient restClient;
@@ -26,7 +33,10 @@ public class TurnstileCaptchaVerifier implements CaptchaVerifier {
     public TurnstileCaptchaVerifier(
             @Value("${app.captcha.turnstile-secret-key:}") String secretKey
     ) {
-        this.restClient = RestClient.create();
+        SimpleClientHttpRequestFactory rf = new SimpleClientHttpRequestFactory();
+        rf.setConnectTimeout(Duration.ofSeconds(3));
+        rf.setReadTimeout(Duration.ofSeconds(5));
+        this.restClient = RestClient.builder().requestFactory(rf).build();
         this.secretKey = secretKey;
     }
 
@@ -37,6 +47,8 @@ public class TurnstileCaptchaVerifier implements CaptchaVerifier {
 
     @Override
     @SuppressWarnings("unchecked")
+    @CircuitBreaker(name = "turnstileCaptcha", fallbackMethod = "verifyFallback")
+    @Retry(name = "turnstileCaptcha")
     public boolean verify(String token, String remoteIp) {
         if (token == null || token.isBlank() || secretKey == null || secretKey.isBlank()) {
             return false;
@@ -48,16 +60,18 @@ public class TurnstileCaptchaVerifier implements CaptchaVerifier {
             form.add("remoteip", remoteIp);
         }
 
-        try {
-            Map<String, Object> response = restClient.post()
-                    .uri(VERIFY_URL)
-                    .contentType(MediaType.APPLICATION_FORM_URLENCODED)
-                    .body(form)
-                    .retrieve()
-                    .body(Map.class);
-            return response != null && Boolean.TRUE.equals(response.get("success"));
-        } catch (Exception e) {
-            return false;
-        }
+        Map<String, Object> response = restClient.post()
+                .uri(VERIFY_URL)
+                .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                .body(form)
+                .retrieve()
+                .body(Map.class);
+        return response != null && Boolean.TRUE.equals(response.get("success"));
+    }
+
+    @SuppressWarnings("unused")
+    private boolean verifyFallback(String token, String remoteIp, Throwable cause) {
+        log.warn("Turnstile verification failed/circuit open: {}", cause.getMessage());
+        return false;
     }
 }

@@ -1,6 +1,7 @@
 package com.nihongogo.content;
 
 import com.nihongogo.common.ApiResponse;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -10,7 +11,7 @@ import java.util.Map;
  * FR-04, FR-05 / UC-03: Courses, Units, and Learning Cards backed by MySQL.
  */
 @RestController
-@RequestMapping("/api/courses")
+@RequestMapping({"/api/v1/courses", "/api/courses"})
 public class ContentController {
 
     private final CourseRepository courseRepository;
@@ -28,11 +29,13 @@ public class ContentController {
     }
 
     @GetMapping
+    @Cacheable("courses")
     public ApiResponse<List<Course>> listCourses() {
         return ApiResponse.ok(courseRepository.findByIsPublishedTrue());
     }
 
     @GetMapping("/{courseId}/units")
+    @Cacheable(value = "units", key = "#courseId")
     public ApiResponse<List<UnitEntity>> listUnits(@PathVariable Long courseId) {
         return ApiResponse.ok(unitRepository.findByCourseIdOrderByUnitNumberAsc(courseId));
     }

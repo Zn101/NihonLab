@@ -20,7 +20,7 @@ import java.util.Map;
  * Backed by MySQL (user_card_schedules, user_card_review_logs, user_streaks).
  */
 @RestController
-@RequestMapping("/api/microlearning")
+@RequestMapping({"/api/v1/microlearning", "/api/microlearning"})
 public class MicrolearningController {
 
     private static final int BACKLOG_PAUSE_THRESHOLD = 25;

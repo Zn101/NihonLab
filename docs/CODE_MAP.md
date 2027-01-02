@@ -29,10 +29,11 @@
 | 60-day Mistake Notebook review | `frontend/src/features/mistakes/MistakeReviewPage.tsx` | `MistakeReviewPage` |
 | Login / Register & Cloudflare Turnstile widget | `frontend/src/features/auth/AuthPage.tsx` | `AuthPage` + `components/TurnstileWidget.tsx` |
 | Admin AI generation queue & pilot metrics | `frontend/src/features/admin/AdminPortalPage.tsx` | `AdminPortalPage` |
-| Backend auth, JWT, BCrypt, RBAC, CORS | `backend/.../config/SecurityConfig.java`, `auth/*` | `AuthService`, `JwtService`, `JwtAuthFilter` |
+| Backend auth, JWT, BCrypt, RBAC, CORS, real logout | `backend/.../config/SecurityConfig.java`, `auth/*`, `security/TokenRevocationService.java` | `AuthService`, `JwtService`, `JwtAuthFilter`, `TokenRevocationService` |
+| Backend OpenAPI 3 / Swagger UI & Redis/Local cache | `backend/.../config/OpenApiConfig.java`, `config/CacheConfig.java` | `/swagger-ui.html`, `/v3/api-docs`, `redisCacheManager` / `localCacheManager` |
 | Backend global error responses & SLF4J logging | `backend/.../common/GlobalExceptionHandler.java` | `handleBadRequest`, `handleValidation`, `handleForbidden`, `handleGeneric` (safe ref ID) |
 | Backend security audit logs (`V2`) | `backend/.../security/audit/*` | `SecurityAuditService.record`, `SecurityAuditEventType`, `SecurityAuditLogRepository` |
-| Backend LLM adapters (`mock` / `ollama`) & JSON Schema check | `backend/.../ai/*` | `LlmClient`, `MockLlmClient`, `OllamaLlmClient`, `JsonSchemaValidatorService` |
+| Backend LLM adapters (`mock` / `ollama`) + Resilience4j & JSON Schema | `backend/.../ai/*` | `LlmClient`, `MockLlmClient`, `OllamaLlmClient` (`@CircuitBreaker`/`@Retry`), `JsonSchemaValidatorService` |
 | Backend DB schema & seeded demo data | `backend/src/main/resources/db/migration/V1__init_schema.sql` | `content/ContentSeeder.java` |
 
 ---
@@ -73,7 +74,8 @@
 | `GET /api/health` | `common/HealthController.health` | — | — | Public |
 | `POST /api/auth/register` | `auth/AuthController.register` | `AuthService.register`, `CaptchaVerifier` | `UserRepository` (`users`) | Public (Rate-limited) |
 | `POST /api/auth/login` | `auth/AuthController.login` | `AuthService.login`, `JwtService`, `CaptchaVerifier` | `UserRepository` (`users`) | Public (Rate-limited) |
-| `GET /api/auth/me` | `auth/AuthController.me` | `AuthService.getProfile` | `UserRepository` (`users`) | Authenticated |
+| `POST /api/v1/auth/logout` | `auth/AuthController.logout` | `TokenRevocationService`, `SecurityAuditService` | Redis / Local blocklist + `security_audit_logs` | Authenticated |
+| `GET /api/v1/auth/me` | `auth/AuthController.me` | `AuthService.getCurrentProfile` | `UserRepository` (`users`) | Authenticated |
 | `PATCH /api/auth/preferences` | `auth/AuthController.updatePreferences` | `AuthService.updatePreferences` | `UserRepository` (`users`) | Authenticated |
 | `POST /api/auth/kana-check-pass` | `auth/AuthController.markKanaCheckPassed` | `AuthService.markKanaCheckPassed` | `UserRepository` (`users`) | Authenticated |
 | `GET /api/courses` | `content/ContentController.listCourses` | — | `CourseRepository` (`courses`) | Authenticated |
@@ -85,19 +87,21 @@
 | `GET /api/streak` | `streak/StreakController.getMyStreak` | `StreakService.getOrCreate` | `UserStreakRepository` (`user_streaks`) | Authenticated |
 | `POST /api/study-plan` | `studyplan/StudyPlanController.upsertStudyPlan` | — | `StudyPlanRepository` (`study_plans`) | Authenticated |
 | `GET /api/study-plan/dashboard` | `studyplan/StudyPlanController.getDashboardSummary` | `StreakService` | `StudyPlanRepository`, `UserCardScheduleRepository` | Authenticated |
-| `GET /api/assessments/question-sets` | `assessment/AssessmentController.listQuestionSets` | *(to extract → Service)* | `QuestionSetRepository` (`question_sets`) | Authenticated |
-| `GET /api/assessments/question-sets/{id}` | `assessment/AssessmentController.startQuestionSet` | *(to extract → Service)* | `QuestionSetItemRepository`, `QuestionRepository` | Authenticated |
-| `POST /api/assessments/question-sets/{id}/submit` | `assessment/AssessmentController.submitAttempt` | `StreakService` *(to extract → Service)* | `TestAttemptRepository`, `MistakeReviewRepository` | Authenticated |
-| `GET /api/assessments/history` | `assessment/AssessmentController.getResultHistory` | *(to extract → Service)* | `TestAttemptRepository` (`test_attempts`) | Authenticated |
-| `GET /api/assessments/mistakes/due` | `assessment/AssessmentController.getDueMistakeReviews` | *(to extract → Service)* | `MistakeReviewRepository` (`mistake_reviews`) | Authenticated |
-| `POST /api/assessments/mistakes/{id}/review` | `assessment/AssessmentController.submitMistakeReview` | *(to extract → Service)* | `MistakeReviewRepository` (`mistake_reviews`) | Authenticated |
-| `POST /api/ai/explain-wrong-answer` | `ai/AiController.explainWrongAnswer` | `LlmClient` | — | Authenticated |
-| `POST /api/admin/units/{id}/generate-questions` | `admin/AdminController.generateAiQuestions` | `LlmClient`, `JsonSchemaValidatorService` | `QuestionRepository`, `AiGenerationLogRepository` | `ADMIN_TEACHER` |
-| `GET /api/admin/review-queue` | `admin/AdminController.listPendingReviewQuestions` | *(to extract → Service)* | `QuestionRepository` (`questions`) | `ADMIN_TEACHER` |
-| `POST /api/admin/questions/{id}/approve` | `admin/AdminController.approveQuestion` | *(to extract → Service)* | `QuestionRepository` (`questions`) | `ADMIN_TEACHER` |
-| `POST /api/admin/questions/{id}/reject` | `admin/AdminController.rejectQuestion` | *(to extract → Service)* | `QuestionRepository` (`questions`) | `ADMIN_TEACHER` |
-| `GET /api/admin/audit-logs` | `admin/AdminController.listAuditLogs` | `SecurityAuditService` | `SecurityAuditLogRepository` (`security_audit_logs`) | `ADMIN_TEACHER` |
-| `GET /api/admin/pilot-metrics` | `admin/AdminController.getProductSuccessMetrics` | *(to extract → Service)* | `UserRepository`, `UserCardReviewLogRepository`, `AiGenerationLogRepository` | `ADMIN_TEACHER` |
+| `GET /api/v1/assessments/question-sets` | `assessment/AssessmentController.listQuestionSets` | `AssessmentService.listPublishedQuestionSets` | `QuestionSetRepository` (`question_sets`) | Authenticated |
+| `GET /api/v1/assessments/question-sets/{id}` | `assessment/AssessmentController.startQuestionSet` | `AssessmentService.startQuestionSet` (batched, no N+1) | `QuestionSetItemRepository`, `QuestionRepository` | Authenticated |
+| `POST /api/v1/assessments/question-sets/{id}/submit` | `assessment/AssessmentController.submitAttempt` | `AssessmentService.submitAttempt`, `StreakService` | `TestAttemptRepository`, `MistakeReviewRepository` | Authenticated |
+| `GET /api/v1/assessments/history?page=&size=` | `assessment/AssessmentController.getResultHistory` | `AssessmentService.getResultHistory` (paginated) | `TestAttemptRepository` (`test_attempts`) | Authenticated |
+| `GET /api/v1/assessments/mistakes/due?page=&size=` | `assessment/AssessmentController.getDueMistakeReviews` | `AssessmentService.getDueMistakeReviews` (batched + paginated) | `MistakeReviewRepository` (`mistake_reviews`) | Authenticated |
+| `POST /api/v1/assessments/mistakes/{id}/review` | `assessment/AssessmentController.submitMistakeReview` | `AssessmentService.submitMistakeReview` | `MistakeReviewRepository` (`mistake_reviews`) | Authenticated |
+| `POST /api/v1/ai/explain-wrong-answer` | `ai/AiController.explainWrongAnswer` | `LlmClient` | — | Authenticated |
+| `POST /api/v1/admin/units/{id}/generate-questions` | `admin/AdminController.generateAiQuestions` | `AdminService.generateAiQuestion`, `LlmClient`, `JsonSchemaValidatorService` | `QuestionRepository`, `AiGenerationLogRepository` | `ADMIN_TEACHER` |
+| `GET /api/v1/admin/review-queue?status=&section=&page=&size=` | `admin/AdminController.listPendingReviewQuestions` | `AdminService.listReviewQueue` (paginated + filtered) | `QuestionRepository` (`questions`) | `ADMIN_TEACHER` |
+| `POST /api/v1/admin/questions/{id}/approve` | `admin/AdminController.approveQuestion` | `AdminService.approveQuestion`, `SecurityAuditService` | `QuestionRepository` (`questions`) | `ADMIN_TEACHER` |
+| `POST /api/v1/admin/questions/{id}/reject` | `admin/AdminController.rejectQuestion` | `AdminService.rejectQuestion`, `SecurityAuditService` | `QuestionRepository` (`questions`) | `ADMIN_TEACHER` |
+| `GET /api/v1/admin/audit-logs?page=&size=` | `admin/AdminController.listAuditLogs` | `AdminService.listAuditLogs` | `SecurityAuditLogRepository` (`security_audit_logs`) | `ADMIN_TEACHER` |
+| `GET /api/v1/admin/pilot-metrics` | `admin/AdminController.getProductSuccessMetrics` | `AdminService.getProductSuccessMetrics` | `UserRepository`, `UserCardReviewLogRepository`, `AiGenerationLogRepository` | `ADMIN_TEACHER` |
+| `GET /swagger-ui.html`, `/v3/api-docs` | SpringDoc OpenAPI 3 | `config/OpenApiConfig` | — | Public |
+| `GET /actuator/health`, `/actuator/metrics` | Spring Boot Actuator | Micrometer | — | Health: Public / Metrics: `ADMIN_TEACHER` |
 
 ---
 

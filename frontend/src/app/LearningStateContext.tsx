@@ -182,6 +182,9 @@ export const LearningStateProvider: React.FC<{ children: React.ReactNode }> = ({
   };
 
   const logout = () => {
+    if (localStorage.getItem('access_token')) {
+      apiFetch('/auth/logout', { method: 'POST' }).catch(() => {});
+    }
     localStorage.removeItem('access_token');
     localStorage.removeItem('auth_user');
     setAuthUser(null);
