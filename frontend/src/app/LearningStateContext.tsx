@@ -138,7 +138,12 @@ export const LearningStateProvider: React.FC<{ children: React.ReactNode }> = ({
     localStorage.setItem('ng_mistakes', JSON.stringify(mistakes));
   }, [mistakes]);
 
+  const isStaticHost = () =>
+    typeof window !== 'undefined' &&
+    (window.location.hostname.endsWith('github.io') || import.meta.env.VITE_STATIC_ONLY === 'true');
+
   const hydrateFromBackend = async () => {
+    if (isStaticHost()) return;
     const token = localStorage.getItem('access_token');
     if (!token) return;
     try {

@@ -13,10 +13,47 @@
  * - Serif: 'Noto Serif' (EN/VI) + 'Noto Serif JP' (JP) — matched Noto superfamily
  */
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
   body {
     background-color: #F7F6F2;
     color: #1C242B;
     font-family: 'Be Vietnam Pro', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+  }
+
+  /* High-contrast keyboard focus ring across all interactive elements (a11y) */
+  :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #1E3A5F;
+    outline-offset: 2px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 50;
+    background-color: #1E3A5F;
+    color: #FFFFFF;
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .skip-link:focus {
+    left: 0.75rem;
+    top: 0.75rem;
   }
 
   .font-serif-jp {

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://zn101.github.io/NihonLab/</loc>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://zn101.github.io/NihonLab/units</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://zn101.github.io/NihonLab/kana</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://zn101.github.io/NihonLab/reference</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://zn101.github.io/NihonLab/checkpoint</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zn101.github.io/NihonLab/games</loc>
+    <priority>0.8</priority>
+  </url>
+</urlset>

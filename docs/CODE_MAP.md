@@ -8,10 +8,10 @@
 
 | If you need to fix or change… | Jump directly to | Key Function / Symbol |
 |---|---|---|
-| Navbar, mobile menu, language toggle (`VI/EN`), footer | `frontend/src/app/Layout.tsx` | `Layout`, `navItems`, `setLang` |
+| Navbar, skip link, mobile menu, language toggle (`VI/EN`), audio speed, footer | `frontend/src/app/Layout.tsx`, `app/usePageTitle.ts` | `Layout`, `navItems`, `toggleAudioSpeed`, `usePageTitle` |
 | Route definitions & lazy page loading | `frontend/src/app/App.tsx` | `App` (`BrowserRouter` + `Routes`) |
 | Streak, completed units, saved cards, mistake SRS, auth session | `frontend/src/app/LearningStateContext.tsx` | `completeStudyActivity`, `recordMistake`, `reviewMistake`, `hydrateFromBackend` |
-| Japanese TTS playback (`ja-JP`) | `frontend/src/lib/japaneseAudio.ts` | `speakJapanese` |
+| Japanese TTS playback (`ja-JP`, `0.75×` / `1.0×` speed) | `frontend/src/lib/japaneseAudio.ts` | `speakJapanese`, `getAudioSpeed`, `setAudioSpeed`, `hasJapaneseVoice` |
 | API fetch wrapper & JWT header injection | `frontend/src/lib/apiClient.ts` | `apiFetch` |
 | UI translations (`vi` / `en` keys) | `frontend/src/lib/locales/vi.json`, `en.json` | `i18n.ts` |
 | Shared TypeScript data models | `frontend/src/types/domain.ts` | `LearningCard`, `UnitDeck`, `KanjiItem`, `MockExamQuestion` |
@@ -110,7 +110,7 @@
 | Area | File Path | Role |
 |---|---|---|
 | Frontend build & `@/` alias | `frontend/vite.config.ts`, `frontend/tsconfig.json` | Base path (`/NihonLab/` on Pages, `/` locally) + `@/*` alias |
-| Frontend entry & PWA | `frontend/index.html`, `frontend/public/manifest.webmanifest`, `frontend/public/robots.txt` | Fonts, PWA icon/manifest, anti-AI crawler rules |
+| Frontend entry, SEO & PWA | `frontend/index.html`, `public/{manifest.webmanifest,robots.txt,sitemap.xml,sw.js}` | SEO meta/OG, sitemap, anti-AI crawler rules, offline Service Worker |
 | Environment template | `.env.example` | Documents all DB, JWT, CORS, LLM, CAPTCHA, Redis & Vite vars |
 | Backend config & MySQL | `backend/src/main/resources/application.yml`, `docker-compose.yml` | Port `8080` API, MySQL 8.0 on host port `3307` |
 | DB schema & AI schema | `backend/src/main/resources/db/migration/V1__init_schema.sql`, `V2__security_audit_logs.sql`, `schemas/generated-question.schema.json` | Flyway tables (`V1` core + `V2` audit logs) & Draft 2020-12 question validator |

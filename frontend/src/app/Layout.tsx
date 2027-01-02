@@ -1,16 +1,36 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useLearningState } from './LearningStateContext';
+import { usePageTitle } from './usePageTitle';
+import { AudioSpeed, getAudioSpeed, setAudioSpeed } from '@/lib/japaneseAudio';
 
 export const Layout: React.FC = () => {
   const { i18n } = useTranslation();
   const location = useLocation();
-  const { currentStreak, freezeShields, authUser, logout, mistakes } = useLearningState();
+  const { currentStreak, freezeShields, authUser, backendConnected, logout, mistakes } =
+    useLearningState();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [audioSpeed, setAudioSpeedState] = useState<AudioSpeed>(() => getAudioSpeed());
 
   const currentLang = i18n.language === 'en' ? 'en' : 'vi';
+  usePageTitle(currentLang);
   const dueMistakes = mistakes.filter((m) => m.dueToday).length;
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileMenuOpen]);
+
+  const toggleAudioSpeed = () => {
+    const next: AudioSpeed = audioSpeed === 'normal' ? 'slow' : 'normal';
+    setAudioSpeed(next);
+    setAudioSpeedState(next);
+  };
 
   const setLang = (lang: 'vi' | 'en') => {
     i18n.changeLanguage(lang);
@@ -55,6 +75,9 @@ export const Layout: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F6F2] text-[#1C242B]">
+      <a href="#main-content" className="skip-link">
+        {currentLang === 'vi' ? 'Bỏ qua điều hướng, tới nội dung chính' : 'Skip to main content'}
+      </a>
       <header className="sticky top-0 z-20 bg-[#F7F6F2]/95 backdrop-blur-sm border-b border-[#D8D4C9]">
         <div className="max-w-6xl mx-auto px-4 md:px-5 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-8 min-w-0">
@@ -97,13 +120,17 @@ export const Layout: React.FC = () => {
               </span>
             </NavLink>
 
-            <nav className="hidden md:flex items-center gap-6">
+            <nav
+              aria-label={currentLang === 'vi' ? 'Điều hướng chính' : 'Main navigation'}
+              className="hidden md:flex items-center gap-6"
+            >
               {navItems.map((item) => {
                 const active = item.match(location.pathname);
                 return (
                   <NavLink
                     key={item.to}
                     to={item.to}
+                    aria-current={active ? 'page' : undefined}
                     className={`py-5 text-sm whitespace-nowrap border-b-2 -mb-[1px] transition-colors ${
                       active
                         ? 'border-[#1E3A5F] text-[#1C242B] font-semibold'
@@ -257,18 +284,44 @@ export const Layout: React.FC = () => {
         )}
       </header>
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 md:px-5 py-8 md:py-10">
+      <main id="main-content" tabIndex={-1} className="flex-1 max-w-6xl w-full mx-auto px-4 md:px-5 py-8 md:py-10 outline-none">
         <Outlet />
       </main>
 
       <footer className="border-t border-[#D8D4C9] bg-[#F7F6F2] text-xs text-[#5A6570]">
         <div className="max-w-6xl mx-auto px-4 md:px-5 py-4 flex flex-wrap items-center justify-between gap-3">
-          <span>
-            NihonLab ·{' '}
-            {currentLang === 'vi'
-              ? 'Miễn phí 100% · N5-Style Practice'
-              : '100% Free · N5-Style Practice'}
-          </span>
+          <div className="flex flex-wrap items-center gap-3">
+            <span>
+              NihonLab ·{' '}
+              {currentLang === 'vi'
+                ? 'Miễn phí 100% · JLPT N5–N3 Practice'
+                : '100% Free · JLPT N5–N3 Practice'}
+            </span>
+            <span className="text-[#CFCAC0]">|</span>
+            <button
+              type="button"
+              onClick={toggleAudioSpeed}
+              title={
+                currentLang === 'vi'
+                  ? 'Chuyển tốc độ phát âm tiếng Nhật (0.75x chậm / 1.0x chuẩn)'
+                  : 'Toggle Japanese audio speed (0.75x slow / 1.0x normal)'
+              }
+              className="font-mono font-semibold text-[#1E3A5F] hover:text-[#C83E2B] underline underline-offset-4 cursor-pointer"
+            >
+              {currentLang === 'vi' ? 'Âm thanh:' : 'Audio:'}{' '}
+              {audioSpeed === 'slow' ? '0.75×' : '1.0×'}
+            </button>
+            <span className="text-[#CFCAC0]">|</span>
+            <span className={backendConnected ? 'text-[#3D6B52] font-medium' : ''}>
+              {backendConnected
+                ? currentLang === 'vi'
+                  ? 'Đồng bộ MySQL'
+                  : 'MySQL Synced'
+                : currentLang === 'vi'
+                ? 'Lưu cục bộ (Offline-ready)'
+                : 'Local Study Mode'}
+            </span>
+          </div>
           <div className="flex items-center gap-4">
             <NavLink to="/kana" className="hover:text-[#1C242B] underline underline-offset-4">
               {currentLang === 'vi' ? 'Bảng chữ Kana' : 'Kana Chart'}

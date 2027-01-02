@@ -31,3 +31,5 @@ User-agent: *
 Disallow: /api/
 Disallow: /admin
 Disallow: /mistakes
+
+Sitemap: https://zn101.github.io/NihonLab/sitemap.xml
